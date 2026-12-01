@@ -1,0 +1,178 @@
+{
+  "responses": {
+    "https://moru.example/": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "1400",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/home.html"
+    },
+    "https://moru.example/books": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "504",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/books.html"
+    },
+    "https://moru.example/about": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "349",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/about.html"
+    },
+    "https://moru.example/books/harbor": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "543",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/harbor.html"
+    },
+    "https://moru.example/writers/han": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "345",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/writer.html"
+    },
+    "https://moru.example/_next/static/chunks/catalog.js": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "content-length": "595",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/catalog.js"
+    },
+    "https://moru.example/styles/shelf.css": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/css; charset=utf-8",
+        "content-length": "278",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/shelf.css"
+    },
+    "https://covers.moru.example/harbor.webp": {
+      "status": 200,
+      "headers": {
+        "content-type": "image/webp",
+        "content-length": "768",
+        "server": "cloudflare",
+        "cf-cache-status": "HIT"
+      },
+      "body": "moru/harbor.webp"
+    },
+    "https://moru.example/api/books": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "170",
+        "server": "cloudflare",
+        "cf-cache-status": "DYNAMIC"
+      },
+      "body": "moru/books.json"
+    },
+    "https://duru.example/": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "1163",
+        "server": "nginx"
+      },
+      "body": "duru/home.html"
+    },
+    "https://duru.example/events": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "377",
+        "server": "nginx"
+      },
+      "body": "duru/events.html"
+    },
+    "https://duru.example/visit": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "349",
+        "server": "nginx"
+      },
+      "body": "duru/visit.html"
+    },
+    "https://duru.example/events/studio": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "content-length": "416",
+        "server": "nginx"
+      },
+      "body": "duru/studio.html"
+    },
+    "https://duru.example/assets/app.js": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "content-length": "354",
+        "server": "nginx"
+      },
+      "body": "duru/app.js"
+    },
+    "https://duru.example/assets/workshop.css": {
+      "status": 200,
+      "headers": {
+        "content-type": "text/css; charset=utf-8",
+        "content-length": "242",
+        "server": "nginx"
+      },
+      "body": "duru/workshop.css"
+    },
+    "https://duru.example/images/studio.avif": {
+      "status": 200,
+      "headers": {
+        "content-type": "image/avif",
+        "content-length": "694",
+        "server": "nginx"
+      },
+      "body": "duru/studio.avif"
+    },
+    "https://duru.example/images/studio.png": {
+      "status": 200,
+      "headers": {
+        "content-type": "image/png",
+        "content-length": "759",
+        "server": "nginx"
+      },
+      "body": "duru/studio.png"
+    }
+  },
+  "observations": {
+    "https://moru.example/": [
+      {
+        "url": "https://moru.example/api/books",
+        "method": "GET",
+        "request_header_names": [
+          "Accept",
+          "Authorization"
+        ]
+      }
+    ]
+  }
+}

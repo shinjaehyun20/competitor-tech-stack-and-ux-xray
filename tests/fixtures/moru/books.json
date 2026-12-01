@@ -1,0 +1,7 @@
+{
+  "items": [
+    {"id": 101, "title": "항구의 하루", "available": true},
+    {"id": 102, "title": "느티나무 아래", "available": false}
+  ],
+  "next": null
+}

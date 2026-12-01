@@ -1,0 +1,9 @@
+body { margin: 2rem auto; max-width: 64rem; font-family: sans-serif; }
+nav { display: flex; gap: 1rem; }
+section { padding: 1rem; }
+@media (min-width: 48rem) {
+  section { display: grid; grid-template-columns: 1fr 2fr; }
+}
+@media (max-width: 420px) {
+  body { margin: 1rem; }
+}

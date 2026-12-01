@@ -1,0 +1,3509 @@
+{
+  "schema_version": "1.0",
+  "mode": "fixture",
+  "settings": {
+    "depth": 2,
+    "max_pages": 20
+  },
+  "sites": [
+    {
+      "root": "https://moru.example/",
+      "pages": [
+        {
+          "url": "https://moru.example/",
+          "title": "모루서가 · 이달의 책",
+          "depth": 0,
+          "path": [
+            "https://moru.example/"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [
+                "Next.js"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "Next.js 후보 · 선택자 script#__NEXT_DATA__ 일치"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "Next.js 후보 · 자산 경로 /_next/static/"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [
+                "webpack"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/_next/static/chunks/catalog.js",
+                  "observation": "webpack 후보 · JS 표식 webpackChunk_N_E"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                },
+                {
+                  "name": "viewport",
+                  "content": "width=device-width, initial-scale=1"
+                },
+                {
+                  "name": "description",
+                  "content": "작은 출판사의 책을 만나는 모루서가"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "meta charset = utf-8"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "meta viewport = width=device-width, initial-scale=1"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "meta description = 작은 출판사의 책을 만나는 모루서가"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML 연결 script 자산 https://moru.example/_next/static/chunks/catalog.js"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML 연결 style 자산 https://moru.example/styles/shelf.css"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [
+                "webp",
+                "jpeg"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "Content-Type image/webp"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "이미지 경로 확장자 .jpg · https://media.moru.example/porch.jpg"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [
+                "(min-width: 48rem)",
+                "(max-width: 420px)"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "CSS @media (min-width: 48rem)"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "CSS @media (max-width: 420px)"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [
+                {
+                  "transport": "fetch",
+                  "method": "GET",
+                  "pattern": "https://moru.example/api/books"
+                },
+                {
+                  "transport": "기록",
+                  "method": "GET",
+                  "pattern": "https://moru.example/api/books"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/_next/static/chunks/catalog.js",
+                  "observation": "6행 fetch 호출식 · GET https://moru.example/api/books"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "페이지에 연결된 요청 스냅샷 · GET https://moru.example/api/books · HTTP 200"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [
+                "Authorization"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/_next/static/chunks/catalog.js",
+                  "observation": "5행 fetch 요청 헤더 이름 Authorization"
+                },
+                {
+                  "source": "https://moru.example/api/books",
+                  "observation": "기록된 요청 헤더 이름 Authorization"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [
+                {
+                  "endpoint": "https://moru.example/api/books",
+                  "status": 200,
+                  "schema": {
+                    "type": "object",
+                    "properties": {
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "integer"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "available": {
+                              "type": "boolean"
+                            }
+                          }
+                        }
+                      },
+                      "next": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/api/books",
+                  "observation": "기록 응답 HTTP 200, application/json, 본문 170바이트 · JSON 필드와 자료형 관측"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "cf-cache-status": "DYNAMIC",
+                "server": "cloudflare"
+              },
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTTP 200 · cf-cache-status: DYNAMIC"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTTP 200 · server: cloudflare"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 4,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "HTML 리소스 참조 (style)"
+                },
+                {
+                  "source": "https://moru.example/_next/static/chunks/catalog.js",
+                  "observation": "HTML 리소스 참조 (script)"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "HTML 리소스 참조 (image)"
+                },
+                {
+                  "source": "https://media.moru.example/porch.jpg",
+                  "observation": "HTML 리소스 참조 (image)"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 3041,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML 본문 1,400 B"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "수집된 본문 278 B"
+                },
+                {
+                  "source": "https://moru.example/_next/static/chunks/catalog.js",
+                  "observation": "수집된 본문 595 B"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "수집된 본문 768 B"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 1개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+                },
+                {
+                  "source": "https://media.moru.example/porch.jpg",
+                  "observation": "응답 본문 크기를 확인할 수 없음"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 3,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "문서·자산 호스트: covers.moru.example, media.moru.example, moru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "img 요소 2개 검사"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "img 1 · alt 속성 없음 · src=https://covers.moru.example/harbor.webp"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "입력·선택 컨트롤 1개 검사"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "컨트롤 1 · input[name=q] · 연결된 라벨 텍스트 없음"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "이달의 책"
+                },
+                {
+                  "level": 3,
+                  "text": "항구의 하루"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "제목 1 · H1 · 이달의 책"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "제목 2 · H3 · 항구의 하루"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "제목 2 · H3 · 항구의 하루 · H1 다음에 중간 단계 생략"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [
+                {
+                  "element": "p (인라인 1)",
+                  "foreground": "#999999",
+                  "background": "#ffffff",
+                  "ratio": 2.85
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개"
+                },
+                {
+                  "source": "https://moru.example/",
+                  "observation": "p (인라인 1) · 글자 #999999 / 배경 #ffffff · 대비율 2.85:1"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://moru.example/books",
+          "title": "책장 · 모루서가",
+          "depth": 1,
+          "path": [
+            "https://moru.example/",
+            "https://moru.example/books"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML 연결 style 자산 https://moru.example/styles/shelf.css"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [
+                "webp"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "Content-Type image/webp"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [
+                "(min-width: 48rem)",
+                "(max-width: 420px)"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "CSS @media (min-width: 48rem)"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "CSS @media (max-width: 420px)"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "cf-cache-status": "DYNAMIC",
+                "server": "cloudflare"
+              },
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTTP 200 · cf-cache-status: DYNAMIC"
+                },
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTTP 200 · server: cloudflare"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 2,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 2개"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "HTML 리소스 참조 (style)"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "HTML 리소스 참조 (image)"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 1550,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML 본문 504 B"
+                },
+                {
+                  "source": "https://moru.example/styles/shelf.css",
+                  "observation": "수집된 본문 278 B"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "수집된 본문 768 B"
+                },
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 2개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 2,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "문서·자산 호스트: covers.moru.example, moru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "img 요소 1개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "책장"
+                },
+                {
+                  "level": 2,
+                  "text": "편집자가 고른 책"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "제목 1 · H1 · 책장"
+                },
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "제목 2 · H2 · 편집자가 고른 책"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "인라인·스타일시트의 선언 블록 3개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://moru.example/about",
+          "title": "서가 소개 · 모루서가",
+          "depth": 1,
+          "path": [
+            "https://moru.example/",
+            "https://moru.example/about"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML에 연결된 style 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "이미지 URL·수집된 MIME·picture source 검사"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML media 속성과 CSS 본문 0개 검사"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "cf-cache-status": "DYNAMIC",
+                "server": "cloudflare"
+              },
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTTP 200 · cf-cache-status: DYNAMIC"
+                },
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTTP 200 · server: cloudflare"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 349,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML 본문 349 B"
+                },
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "문서·자산 호스트: moru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "img 요소 0개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "서가 소개"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                },
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "제목 1 · H1 · 서가 소개"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://moru.example/books/harbor",
+          "title": "항구의 하루 · 모루서가",
+          "depth": 2,
+          "path": [
+            "https://moru.example/",
+            "https://moru.example/books",
+            "https://moru.example/books/harbor"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML에 연결된 style 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [
+                "webp"
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "Content-Type image/webp"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML media 속성과 CSS 본문 0개 검사"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "cf-cache-status": "DYNAMIC",
+                "server": "cloudflare"
+              },
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTTP 200 · cf-cache-status: DYNAMIC"
+                },
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTTP 200 · server: cloudflare"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 1개"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "HTML 리소스 참조 (image)"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 1311,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML 본문 543 B"
+                },
+                {
+                  "source": "https://covers.moru.example/harbor.webp",
+                  "observation": "수집된 본문 768 B"
+                },
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 1개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 2,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "문서·자산 호스트: covers.moru.example, moru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "img 요소 1개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "항구의 하루"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                },
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "제목 1 · H1 · 항구의 하루"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        }
+      ],
+      "flow": {
+        "nodes": {
+          "value": [
+            "https://moru.example/",
+            "https://moru.example/books",
+            "https://moru.example/about",
+            "https://moru.example/books/harbor"
+          ],
+          "evidence": [
+            {
+              "source": "https://moru.example/",
+              "observation": "HTTP 200 · 탐색 깊이 0"
+            },
+            {
+              "source": "https://moru.example/books",
+              "observation": "HTTP 200 · 탐색 깊이 1"
+            },
+            {
+              "source": "https://moru.example/about",
+              "observation": "HTTP 200 · 탐색 깊이 1"
+            },
+            {
+              "source": "https://moru.example/books/harbor",
+              "observation": "HTTP 200 · 탐색 깊이 2"
+            }
+          ],
+          "limitation": "수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다."
+        },
+        "edges": {
+          "value": [
+            {
+              "from": "https://moru.example/",
+              "to": "https://moru.example/",
+              "label": "모루서가",
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/",
+              "to": "https://moru.example/books",
+              "label": "책장",
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "<a href='/books'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/",
+              "to": "https://moru.example/about",
+              "label": "서가 소개",
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "<a href='/about'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/",
+              "to": "https://moru.example/books",
+              "label": "책장에서 더 보기",
+              "evidence": [
+                {
+                  "source": "https://moru.example/",
+                  "observation": "<a href='/books#picks'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books",
+              "to": "https://moru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books",
+              "to": "https://moru.example/about",
+              "label": "서가 소개",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "<a href='/about'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books",
+              "to": "https://moru.example/books/harbor",
+              "label": "항구의 하루",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books",
+                  "observation": "<a href='/books/harbor'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/about",
+              "to": "https://moru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/about",
+              "to": "https://moru.example/books",
+              "label": "책장",
+              "evidence": [
+                {
+                  "source": "https://moru.example/about",
+                  "observation": "<a href='/books'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books/harbor",
+              "to": "https://moru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books/harbor",
+              "to": "https://moru.example/books",
+              "label": "책장",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "<a href='/books'>"
+                }
+              ]
+            },
+            {
+              "from": "https://moru.example/books/harbor",
+              "to": "https://moru.example/writers/han",
+              "label": "한지우의 작가 노트",
+              "evidence": [
+                {
+                  "source": "https://moru.example/books/harbor",
+                  "observation": "<a href='/writers/han'>"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "source": "https://moru.example/",
+              "observation": "수집된 HTML 문서 4개, 발견한 내부 링크 관계 12개"
+            }
+          ],
+          "limitation": "HTML 링크 기준입니다. 수집 경계 밖 목적지도 포함하며 클릭 이벤트로 이동하는 화면은 빠질 수 있습니다."
+        },
+        "entry_paths": {
+          "value": [
+            [
+              "https://moru.example/"
+            ],
+            [
+              "https://moru.example/",
+              "https://moru.example/books"
+            ],
+            [
+              "https://moru.example/",
+              "https://moru.example/about"
+            ],
+            [
+              "https://moru.example/",
+              "https://moru.example/books",
+              "https://moru.example/books/harbor"
+            ]
+          ],
+          "evidence": [
+            {
+              "source": "https://moru.example/",
+              "observation": "https://moru.example/"
+            },
+            {
+              "source": "https://moru.example/books",
+              "observation": "https://moru.example/ → https://moru.example/books"
+            },
+            {
+              "source": "https://moru.example/about",
+              "observation": "https://moru.example/ → https://moru.example/about"
+            },
+            {
+              "source": "https://moru.example/books/harbor",
+              "observation": "https://moru.example/ → https://moru.example/books → https://moru.example/books/harbor"
+            }
+          ],
+          "limitation": "너비 우선 탐색으로 최초 발견한 경로입니다. 실제 사용자 이동 순서나 방문 빈도는 알 수 없습니다."
+        }
+      },
+      "errors": []
+    },
+    {
+      "root": "https://duru.example/",
+      "pages": [
+        {
+          "url": "https://duru.example/",
+          "title": "두루공방 · 이번 주 프로그램",
+          "depth": 0,
+          "path": [
+            "https://duru.example/"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [
+                "Vue"
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "Vue 후보 · 선택자 [data-v-app], [data-server-rendered='true'][data-vue-ssr-id] 일치"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [
+                "Vite"
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/assets/app.js",
+                  "observation": "Vite 후보 · JS 표식 import.meta.env"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                },
+                {
+                  "name": "viewport",
+                  "content": "width=device-width, initial-scale=1"
+                },
+                {
+                  "name": "description",
+                  "content": "두루공방의 주간 프로그램과 방문 안내"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "meta charset = utf-8"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "meta viewport = width=device-width, initial-scale=1"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "meta description = 두루공방의 주간 프로그램과 방문 안내"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML 연결 script 자산 https://duru.example/assets/app.js"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML 연결 style 자산 https://duru.example/assets/workshop.css"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [
+                "avif",
+                "png"
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "이미지 경로 확장자 .avif · https://duru.example/images/studio.avif"
+                },
+                {
+                  "source": "https://duru.example/images/studio.avif",
+                  "observation": "Content-Type image/avif"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "이미지 경로 확장자 .png · https://duru.example/images/studio.png"
+                },
+                {
+                  "source": "https://duru.example/images/studio.png",
+                  "observation": "Content-Type image/png"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "picture source type=image/avif"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [
+                "(min-width: 768px)"
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/assets/workshop.css",
+                  "observation": "CSS @media (min-width: 768px)"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [
+                {
+                  "transport": "XHR",
+                  "method": "GET",
+                  "pattern": "https://duru.example/api/events?period={value}"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/assets/app.js",
+                  "observation": "4행 XHR 호출식 · GET https://duru.example/api/events?period={value}"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "읽은 JS 본문 1개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "읽은 JS 본문 1개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "server": "nginx"
+              },
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTTP 200 · server: nginx"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 4,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+                },
+                {
+                  "source": "https://duru.example/assets/workshop.css",
+                  "observation": "HTML 리소스 참조 (style)"
+                },
+                {
+                  "source": "https://duru.example/assets/app.js",
+                  "observation": "HTML 리소스 참조 (script)"
+                },
+                {
+                  "source": "https://duru.example/images/studio.avif",
+                  "observation": "HTML 리소스 참조 (image)"
+                },
+                {
+                  "source": "https://duru.example/images/studio.png",
+                  "observation": "HTML 리소스 참조 (image)"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 3212,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML 본문 1,163 B"
+                },
+                {
+                  "source": "https://duru.example/assets/workshop.css",
+                  "observation": "수집된 본문 242 B"
+                },
+                {
+                  "source": "https://duru.example/assets/app.js",
+                  "observation": "수집된 본문 354 B"
+                },
+                {
+                  "source": "https://duru.example/images/studio.avif",
+                  "observation": "수집된 본문 694 B"
+                },
+                {
+                  "source": "https://duru.example/images/studio.png",
+                  "observation": "수집된 본문 759 B"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "문서·자산 호스트: duru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "img 요소 1개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "입력·선택 컨트롤 1개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "두루공방"
+                },
+                {
+                  "level": 2,
+                  "text": "이번 주 프로그램"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "제목 1 · H1 · 두루공방"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "제목 2 · H2 · 이번 주 프로그램"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [
+                {
+                  "element": "p (인라인 1)",
+                  "foreground": "#173a2e",
+                  "background": "#ffffff",
+                  "ratio": 12.49
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개"
+                },
+                {
+                  "source": "https://duru.example/",
+                  "observation": "p (인라인 1) · 글자 #173a2e / 배경 #ffffff · 대비율 12.49:1"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://duru.example/events",
+          "title": "프로그램 · 두루공방",
+          "depth": 1,
+          "path": [
+            "https://duru.example/",
+            "https://duru.example/events"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML에 연결된 style 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "이미지 URL·수집된 MIME·picture source 검사"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML media 속성과 CSS 본문 0개 검사"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "server": "nginx"
+              },
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTTP 200 · server: nginx"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 377,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML 본문 377 B"
+                },
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "문서·자산 호스트: duru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "img 요소 0개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "프로그램"
+                },
+                {
+                  "level": 2,
+                  "text": "주간 일정"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "제목 1 · H1 · 프로그램"
+                },
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "제목 2 · H2 · 주간 일정"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://duru.example/visit",
+          "title": "방문 안내 · 두루공방",
+          "depth": 1,
+          "path": [
+            "https://duru.example/",
+            "https://duru.example/visit"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML에 연결된 style 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "이미지 URL·수집된 MIME·picture source 검사"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML media 속성과 CSS 본문 0개 검사"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "server": "nginx"
+              },
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTTP 200 · server: nginx"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 349,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML 본문 349 B"
+                },
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "문서·자산 호스트: duru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "img 요소 0개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "방문 안내"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                },
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "제목 1 · H1 · 방문 안내"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "H1–H3 요소 1개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        },
+        {
+          "url": "https://duru.example/events/studio",
+          "title": "토요일 활판 인쇄 · 두루공방",
+          "depth": 2,
+          "path": [
+            "https://duru.example/",
+            "https://duru.example/events",
+            "https://duru.example/events/studio"
+          ],
+          "frontend": {
+            "frameworks": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "bundlers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "libraries": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사"
+                }
+              ],
+              "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+            },
+            "meta_tags": {
+              "value": [
+                {
+                  "name": "charset",
+                  "content": "utf-8"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "meta charset = utf-8"
+                }
+              ],
+              "limitation": "초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다."
+            },
+            "script_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML에 연결된 script 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "style_assets": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML에 연결된 style 자산 0개"
+                }
+              ],
+              "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+            },
+            "image_formats": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "이미지 URL·수집된 MIME·picture source 검사"
+                }
+              ],
+              "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+            },
+            "breakpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML media 속성과 CSS 본문 0개 검사"
+                }
+              ],
+              "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+            }
+          },
+          "backend": {
+            "endpoints": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+            },
+            "auth_headers": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+            },
+            "response_schemas": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+                }
+              ],
+              "limitation": "기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+            },
+            "server_headers": {
+              "value": {
+                "server": "nginx"
+              },
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTTP 200 · server: nginx"
+                }
+              ],
+              "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+            }
+          },
+          "performance": {
+            "resource_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+            },
+            "known_bytes": {
+              "value": 416,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML 본문 416 B"
+                },
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+                }
+              ],
+              "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+            },
+            "unknown_size_count": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "HTML에서 해석한 고유 리소스 URL 0개"
+                }
+              ],
+              "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+            },
+            "domain_count": {
+              "value": 1,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "문서·자산 호스트: duru.example"
+                }
+              ],
+              "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+            }
+          },
+          "accessibility": {
+            "missing_alt": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "img 요소 0개 검사"
+                }
+              ],
+              "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+            },
+            "missing_label": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "입력·선택 컨트롤 0개 검사"
+                }
+              ],
+              "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+            },
+            "headings": {
+              "value": [
+                {
+                  "level": 1,
+                  "text": "토요일 활판 인쇄"
+                },
+                {
+                  "level": 2,
+                  "text": "참가 안내"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                },
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "제목 1 · H1 · 토요일 활판 인쇄"
+                },
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "제목 2 · H2 · 참가 안내"
+                }
+              ],
+              "limitation": "DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다."
+            },
+            "heading_issues": {
+              "value": 0,
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "H1–H3 요소 2개 중 H1 1개"
+                }
+              ],
+              "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+            },
+            "contrast": {
+              "value": [],
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개"
+                }
+              ],
+              "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+            }
+          }
+        }
+      ],
+      "flow": {
+        "nodes": {
+          "value": [
+            "https://duru.example/",
+            "https://duru.example/events",
+            "https://duru.example/visit",
+            "https://duru.example/events/studio"
+          ],
+          "evidence": [
+            {
+              "source": "https://duru.example/",
+              "observation": "HTTP 200 · 탐색 깊이 0"
+            },
+            {
+              "source": "https://duru.example/events",
+              "observation": "HTTP 200 · 탐색 깊이 1"
+            },
+            {
+              "source": "https://duru.example/visit",
+              "observation": "HTTP 200 · 탐색 깊이 1"
+            },
+            {
+              "source": "https://duru.example/events/studio",
+              "observation": "HTTP 200 · 탐색 깊이 2"
+            }
+          ],
+          "limitation": "수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다."
+        },
+        "edges": {
+          "value": [
+            {
+              "from": "https://duru.example/",
+              "to": "https://duru.example/events",
+              "label": "프로그램",
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "<a href='/events'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/",
+              "to": "https://duru.example/visit",
+              "label": "방문 안내",
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "<a href='/visit'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/",
+              "to": "https://duru.example/events",
+              "label": "전체 일정 보기",
+              "evidence": [
+                {
+                  "source": "https://duru.example/",
+                  "observation": "<a href='/events#schedule'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/events",
+              "to": "https://duru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/events",
+              "to": "https://duru.example/visit",
+              "label": "방문 안내",
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "<a href='/visit'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/events",
+              "to": "https://duru.example/events/studio",
+              "label": "토요일 활판 인쇄",
+              "evidence": [
+                {
+                  "source": "https://duru.example/events",
+                  "observation": "<a href='/events/studio'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/visit",
+              "to": "https://duru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/visit",
+              "to": "https://duru.example/events",
+              "label": "프로그램",
+              "evidence": [
+                {
+                  "source": "https://duru.example/visit",
+                  "observation": "<a href='/events'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/events/studio",
+              "to": "https://duru.example/",
+              "label": "첫 화면",
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "<a href='/'>"
+                }
+              ]
+            },
+            {
+              "from": "https://duru.example/events/studio",
+              "to": "https://duru.example/events",
+              "label": "프로그램",
+              "evidence": [
+                {
+                  "source": "https://duru.example/events/studio",
+                  "observation": "<a href='/events'>"
+                }
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "source": "https://duru.example/",
+              "observation": "수집된 HTML 문서 4개, 발견한 내부 링크 관계 10개"
+            }
+          ],
+          "limitation": "HTML 링크 기준입니다. 수집 경계 밖 목적지도 포함하며 클릭 이벤트로 이동하는 화면은 빠질 수 있습니다."
+        },
+        "entry_paths": {
+          "value": [
+            [
+              "https://duru.example/"
+            ],
+            [
+              "https://duru.example/",
+              "https://duru.example/events"
+            ],
+            [
+              "https://duru.example/",
+              "https://duru.example/visit"
+            ],
+            [
+              "https://duru.example/",
+              "https://duru.example/events",
+              "https://duru.example/events/studio"
+            ]
+          ],
+          "evidence": [
+            {
+              "source": "https://duru.example/",
+              "observation": "https://duru.example/"
+            },
+            {
+              "source": "https://duru.example/events",
+              "observation": "https://duru.example/ → https://duru.example/events"
+            },
+            {
+              "source": "https://duru.example/visit",
+              "observation": "https://duru.example/ → https://duru.example/visit"
+            },
+            {
+              "source": "https://duru.example/events/studio",
+              "observation": "https://duru.example/ → https://duru.example/events → https://duru.example/events/studio"
+            }
+          ],
+          "limitation": "너비 우선 탐색으로 최초 발견한 경로입니다. 실제 사용자 이동 순서나 방문 빈도는 알 수 없습니다."
+        }
+      },
+      "errors": []
+    }
+  ],
+  "comparison": {
+    "rows": [
+      {
+        "key": "pages",
+        "label": "수집한 화면 수 (전체)",
+        "values": [
+          {
+            "value": 4,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTTP 200 · 탐색 깊이 0"
+              },
+              {
+                "source": "https://moru.example/books",
+                "observation": "HTTP 200 · 탐색 깊이 1"
+              },
+              {
+                "source": "https://moru.example/about",
+                "observation": "HTTP 200 · 탐색 깊이 1"
+              },
+              {
+                "source": "https://moru.example/books/harbor",
+                "observation": "HTTP 200 · 탐색 깊이 2"
+              }
+            ],
+            "limitation": "수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다."
+          },
+          {
+            "value": 4,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTTP 200 · 탐색 깊이 0"
+              },
+              {
+                "source": "https://duru.example/events",
+                "observation": "HTTP 200 · 탐색 깊이 1"
+              },
+              {
+                "source": "https://duru.example/visit",
+                "observation": "HTTP 200 · 탐색 깊이 1"
+              },
+              {
+                "source": "https://duru.example/events/studio",
+                "observation": "HTTP 200 · 탐색 깊이 2"
+              }
+            ],
+            "limitation": "수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다."
+          }
+        ]
+      },
+      {
+        "key": "frameworks",
+        "label": "프레임워크 후보 (진입 화면)",
+        "values": [
+          {
+            "value": [
+              "Next.js"
+            ],
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "Next.js 후보 · 선택자 script#__NEXT_DATA__ 일치"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "Next.js 후보 · 자산 경로 /_next/static/"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          },
+          {
+            "value": [
+              "Vue"
+            ],
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "Vue 후보 · 선택자 [data-v-app], [data-server-rendered='true'][data-vue-ssr-id] 일치"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          }
+        ]
+      },
+      {
+        "key": "bundlers",
+        "label": "번들러 후보 (진입 화면)",
+        "values": [
+          {
+            "value": [
+              "webpack"
+            ],
+            "evidence": [
+              {
+                "source": "https://moru.example/_next/static/chunks/catalog.js",
+                "observation": "webpack 후보 · JS 표식 webpackChunk_N_E"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          },
+          {
+            "value": [
+              "Vite"
+            ],
+            "evidence": [
+              {
+                "source": "https://duru.example/assets/app.js",
+                "observation": "Vite 후보 · JS 표식 import.meta.env"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          }
+        ]
+      },
+      {
+        "key": "libraries",
+        "label": "라이브러리 후보 (진입 화면)",
+        "values": [
+          {
+            "value": [],
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          },
+          {
+            "value": [],
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사"
+              }
+            ],
+            "limitation": "표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다."
+          }
+        ]
+      },
+      {
+        "key": "script_assets",
+        "label": "스크립트 자산 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML 연결 script 자산 https://moru.example/_next/static/chunks/catalog.js"
+              }
+            ],
+            "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+          },
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML 연결 script 자산 https://duru.example/assets/app.js"
+              }
+            ],
+            "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+          }
+        ]
+      },
+      {
+        "key": "style_assets",
+        "label": "스타일 자산 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML 연결 style 자산 https://moru.example/styles/shelf.css"
+              }
+            ],
+            "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+          },
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML 연결 style 자산 https://duru.example/assets/workshop.css"
+              }
+            ],
+            "limitation": "페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다."
+          }
+        ]
+      },
+      {
+        "key": "image_formats",
+        "label": "이미지 포맷 후보 (진입 화면)",
+        "values": [
+          {
+            "value": [
+              "webp",
+              "jpeg"
+            ],
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp"
+              },
+              {
+                "source": "https://covers.moru.example/harbor.webp",
+                "observation": "Content-Type image/webp"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "이미지 경로 확장자 .jpg · https://media.moru.example/porch.jpg"
+              }
+            ],
+            "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+          },
+          {
+            "value": [
+              "avif",
+              "png"
+            ],
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "이미지 경로 확장자 .avif · https://duru.example/images/studio.avif"
+              },
+              {
+                "source": "https://duru.example/images/studio.avif",
+                "observation": "Content-Type image/avif"
+              },
+              {
+                "source": "https://duru.example/",
+                "observation": "이미지 경로 확장자 .png · https://duru.example/images/studio.png"
+              },
+              {
+                "source": "https://duru.example/images/studio.png",
+                "observation": "Content-Type image/png"
+              },
+              {
+                "source": "https://duru.example/",
+                "observation": "picture source type=image/avif"
+              }
+            ],
+            "limitation": "확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다."
+          }
+        ]
+      },
+      {
+        "key": "breakpoints",
+        "label": "반응형 분기점 (진입 화면)",
+        "values": [
+          {
+            "value": [
+              "(min-width: 48rem)",
+              "(max-width: 420px)"
+            ],
+            "evidence": [
+              {
+                "source": "https://moru.example/styles/shelf.css",
+                "observation": "CSS @media (min-width: 48rem)"
+              },
+              {
+                "source": "https://moru.example/styles/shelf.css",
+                "observation": "CSS @media (max-width: 420px)"
+              }
+            ],
+            "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+          },
+          {
+            "value": [
+              "(min-width: 768px)"
+            ],
+            "evidence": [
+              {
+                "source": "https://duru.example/assets/workshop.css",
+                "observation": "CSS @media (min-width: 768px)"
+              }
+            ],
+            "limitation": "너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다."
+          }
+        ]
+      },
+      {
+        "key": "endpoints",
+        "label": "API 호출 패턴 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/_next/static/chunks/catalog.js",
+                "observation": "6행 fetch 호출식 · GET https://moru.example/api/books"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "페이지에 연결된 요청 스냅샷 · GET https://moru.example/api/books · HTTP 200"
+              }
+            ],
+            "limitation": "메서드와 URL 패턴이 같으면 호출식과 요청 기록을 한 번만 셉니다. 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+          },
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://duru.example/assets/app.js",
+                "observation": "4행 XHR 호출식 · GET https://duru.example/api/events?period={value}"
+              }
+            ],
+            "limitation": "메서드와 URL 패턴이 같으면 호출식과 요청 기록을 한 번만 셉니다. 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다."
+          }
+        ]
+      },
+      {
+        "key": "auth_headers",
+        "label": "인증 헤더 이름 (진입 화면)",
+        "values": [
+          {
+            "value": [
+              "Authorization"
+            ],
+            "evidence": [
+              {
+                "source": "https://moru.example/_next/static/chunks/catalog.js",
+                "observation": "5행 fetch 요청 헤더 이름 Authorization"
+              },
+              {
+                "source": "https://moru.example/api/books",
+                "observation": "기록된 요청 헤더 이름 Authorization"
+              }
+            ],
+            "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+          },
+          {
+            "value": [],
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "읽은 JS 본문 1개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+              }
+            ],
+            "limitation": "알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다."
+          }
+        ]
+      },
+      {
+        "key": "response_schemas",
+        "label": "관측된 응답 스키마 유형 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/api/books",
+                "observation": "기록 응답 HTTP 200, application/json, 본문 170바이트 · JSON 필드와 자료형 관측"
+              }
+            ],
+            "limitation": "요청 패턴·응답 상태·관측 스키마가 같은 기록은 한 번만 셉니다. 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+          },
+          {
+            "value": 0,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "읽은 JS 본문 1개와 페이지에 연결된 요청·응답 스냅샷 0개 검사"
+              }
+            ],
+            "limitation": "요청 패턴·응답 상태·관측 스키마가 같은 기록은 한 번만 셉니다. 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다."
+          }
+        ]
+      },
+      {
+        "key": "server_headers",
+        "label": "서버·CDN 응답 헤더 (진입 화면)",
+        "values": [
+          {
+            "value": {
+              "cf-cache-status": "DYNAMIC",
+              "server": "cloudflare"
+            },
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTTP 200 · cf-cache-status: DYNAMIC"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "HTTP 200 · server: cloudflare"
+              }
+            ],
+            "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+          },
+          {
+            "value": {
+              "server": "nginx"
+            },
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTTP 200 · server: nginx"
+              }
+            ],
+            "limitation": "문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다."
+          }
+        ]
+      },
+      {
+        "key": "resource_count",
+        "label": "참조 리소스 수 (진입 화면)",
+        "values": [
+          {
+            "value": 4,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+              },
+              {
+                "source": "https://moru.example/styles/shelf.css",
+                "observation": "HTML 리소스 참조 (style)"
+              },
+              {
+                "source": "https://moru.example/_next/static/chunks/catalog.js",
+                "observation": "HTML 리소스 참조 (script)"
+              },
+              {
+                "source": "https://covers.moru.example/harbor.webp",
+                "observation": "HTML 리소스 참조 (image)"
+              },
+              {
+                "source": "https://media.moru.example/porch.jpg",
+                "observation": "HTML 리소스 참조 (image)"
+              }
+            ],
+            "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+          },
+          {
+            "value": 4,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+              },
+              {
+                "source": "https://duru.example/assets/workshop.css",
+                "observation": "HTML 리소스 참조 (style)"
+              },
+              {
+                "source": "https://duru.example/assets/app.js",
+                "observation": "HTML 리소스 참조 (script)"
+              },
+              {
+                "source": "https://duru.example/images/studio.avif",
+                "observation": "HTML 리소스 참조 (image)"
+              },
+              {
+                "source": "https://duru.example/images/studio.png",
+                "observation": "HTML 리소스 참조 (image)"
+              }
+            ],
+            "limitation": "문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다."
+          }
+        ]
+      },
+      {
+        "key": "domain_count",
+        "label": "요청 후보 도메인 수 (진입 화면)",
+        "values": [
+          {
+            "value": 3,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "문서·자산 호스트: covers.moru.example, media.moru.example, moru.example"
+              }
+            ],
+            "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+          },
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "문서·자산 호스트: duru.example"
+              }
+            ],
+            "limitation": "문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다."
+          }
+        ]
+      },
+      {
+        "key": "known_bytes",
+        "label": "크기 확인분 합계 (B) (진입 화면)",
+        "values": [
+          {
+            "value": 3041,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML 본문 1,400 B"
+              },
+              {
+                "source": "https://moru.example/styles/shelf.css",
+                "observation": "수집된 본문 278 B"
+              },
+              {
+                "source": "https://moru.example/_next/static/chunks/catalog.js",
+                "observation": "수집된 본문 595 B"
+              },
+              {
+                "source": "https://covers.moru.example/harbor.webp",
+                "observation": "수집된 본문 768 B"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "바이트 합계에서 제외한 미수집 리소스 1개"
+              }
+            ],
+            "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+          },
+          {
+            "value": 3212,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML 본문 1,163 B"
+              },
+              {
+                "source": "https://duru.example/assets/workshop.css",
+                "observation": "수집된 본문 242 B"
+              },
+              {
+                "source": "https://duru.example/assets/app.js",
+                "observation": "수집된 본문 354 B"
+              },
+              {
+                "source": "https://duru.example/images/studio.avif",
+                "observation": "수집된 본문 694 B"
+              },
+              {
+                "source": "https://duru.example/images/studio.png",
+                "observation": "수집된 본문 759 B"
+              },
+              {
+                "source": "https://duru.example/",
+                "observation": "바이트 합계에서 제외한 미수집 리소스 0개"
+              }
+            ],
+            "limitation": "HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다."
+          }
+        ]
+      },
+      {
+        "key": "unknown_size_count",
+        "label": "크기 미확인 리소스 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+              },
+              {
+                "source": "https://media.moru.example/porch.jpg",
+                "observation": "응답 본문 크기를 확인할 수 없음"
+              }
+            ],
+            "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+          },
+          {
+            "value": 0,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+              }
+            ],
+            "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+          }
+        ]
+      },
+      {
+        "key": "missing_alt",
+        "label": "alt 누락 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "img 요소 2개 검사"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "img 1 · alt 속성 없음 · src=https://covers.moru.example/harbor.webp"
+              }
+            ],
+            "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+          },
+          {
+            "value": 0,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "img 요소 1개 검사"
+              }
+            ],
+            "limitation": "alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다."
+          }
+        ]
+      },
+      {
+        "key": "missing_label",
+        "label": "라벨 누락 수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "입력·선택 컨트롤 1개 검사"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "컨트롤 1 · input[name=q] · 연결된 라벨 텍스트 없음"
+              }
+            ],
+            "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+          },
+          {
+            "value": 0,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "입력·선택 컨트롤 1개 검사"
+              }
+            ],
+            "limitation": "명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다."
+          }
+        ]
+      },
+      {
+        "key": "heading_issues",
+        "label": "제목 계층 점검 건수 (진입 화면)",
+        "values": [
+          {
+            "value": 1,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "H1–H3 요소 2개 중 H1 1개"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "제목 2 · H3 · 항구의 하루 · H1 다음에 중간 단계 생략"
+              }
+            ],
+            "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+          },
+          {
+            "value": 0,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "H1–H3 요소 2개 중 H1 1개"
+              }
+            ],
+            "limitation": "H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다."
+          }
+        ]
+      },
+      {
+        "key": "contrast",
+        "label": "명시된 색상 쌍의 최소 대비율 (진입 화면)",
+        "values": [
+          {
+            "value": 2.85,
+            "evidence": [
+              {
+                "source": "https://moru.example/",
+                "observation": "인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개"
+              },
+              {
+                "source": "https://moru.example/",
+                "observation": "p (인라인 1) · 글자 #999999 / 배경 #ffffff · 대비율 2.85:1"
+              }
+            ],
+            "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+          },
+          {
+            "value": 12.49,
+            "evidence": [
+              {
+                "source": "https://duru.example/",
+                "observation": "인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개"
+              },
+              {
+                "source": "https://duru.example/",
+                "observation": "p (인라인 1) · 글자 #173a2e / 배경 #ffffff · 대비율 12.49:1"
+              }
+            ],
+            "limitation": "같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다."
+          }
+        ]
+      }
+    ],
+    "insights": [
+      {
+        "value": "https://moru.example/의 1개 화면에서 1건을 확인했습니다. alt 속성이 없는 이미지의 용도를 확인해 설명을 작성하거나 장식 이미지로 표시하세요.",
+        "evidence": [
+          {
+            "source": "https://moru.example/",
+            "observation": "missing_alt = 1"
+          }
+        ],
+        "limitation": "방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다."
+      },
+      {
+        "value": "https://moru.example/의 1개 화면에서 1건을 확인했습니다. 이름이 확인되지 않은 폼 컨트롤에 화면의 라벨을 연결하세요.",
+        "evidence": [
+          {
+            "source": "https://moru.example/",
+            "observation": "missing_label = 1"
+          }
+        ],
+        "limitation": "방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다."
+      },
+      {
+        "value": "https://moru.example/의 1개 화면에서 1건을 확인했습니다. 표시된 제목을 DOM 순서로 읽어 문서 제목과 하위 단계의 관계를 점검하세요.",
+        "evidence": [
+          {
+            "source": "https://moru.example/",
+            "observation": "heading_issues = 1"
+          }
+        ],
+        "limitation": "방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다."
+      },
+      {
+        "value": "https://moru.example/의 리소스 1개는 크기가 비어 있습니다. 전송량을 비교하려면 이 응답의 크기를 추가로 측정하세요.",
+        "evidence": [
+          {
+            "source": "https://moru.example/",
+            "observation": "HTML에서 해석한 고유 리소스 URL 4개"
+          },
+          {
+            "source": "https://media.moru.example/porch.jpg",
+            "observation": "응답 본문 크기를 확인할 수 없음"
+          }
+        ],
+        "limitation": "크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다."
+      },
+      {
+        "value": "https://moru.example/ 진입 화면의 alt 누락 수는 1개, https://duru.example/는 0개입니다. 이미지 용도와 대체 텍스트 작성 방식을 비교하세요.",
+        "evidence": [
+          {
+            "source": "https://moru.example/",
+            "observation": "alt 누락 1개"
+          },
+          {
+            "source": "https://duru.example/",
+            "observation": "alt 누락 0개"
+          }
+        ],
+        "limitation": "각 진입 화면의 초기 HTML을 비교합니다. 화면별 콘텐츠 양과 역할이 다를 수 있습니다."
+      }
+    ]
+  }
+}

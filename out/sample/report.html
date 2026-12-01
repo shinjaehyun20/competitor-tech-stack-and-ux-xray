@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>기술·UX 벤치마킹 리포트</title><style>
+:root {color-scheme:light;--ink:#192a31;--muted:#485e64;--line:#c9d5d6;--brand:#056055}
+* {box-sizing:border-box}
+body {margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "Inter",system-ui,sans-serif}
+main {max-width:86rem;margin:auto;padding:clamp(1rem,4vw,3.5rem);background:#fff;min-height:100vh}
+h1,h2,h3,h4 {line-height:1.35;overflow-wrap:anywhere}
+h1 {margin:0 0 1rem;font-size:clamp(1.8rem,3.6vw,3rem);letter-spacing:-.04em}
+h2 {margin:3rem 0 .6rem;padding-top:.8rem;border-top:3px solid var(--brand)}
+h3 {margin:1.8rem 0 .55rem}
+h4 {margin:1.3rem 0 .45rem;color:var(--brand)}
+a {color:#00584e;text-underline-offset:.16em}
+a:focus-visible {outline:3px solid #986000;outline-offset:2px}
+nav {display:flex;flex-wrap:wrap;gap:.4rem 1rem;padding:.8rem 0}
+.scroll {overflow-x:auto}
+table {border-collapse:collapse;font-size:.93rem;width:100%;margin:.3rem 0 .9rem}
+th,td {text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line);
+       overflow-wrap:anywhere;min-width:5rem}
+thead th {color:#174a45;background:#e6f0ed}
+tbody tr:nth-child(even) {background:#f8faf9}
+small {display:block;color:var(--muted);margin-top:.3rem;font-size:.85em}
+.ref {font-size:.85em;white-space:nowrap;margin-right:.3em}
+p {overflow-wrap:anywhere}
+[id] {scroll-margin-top:1em}
+@media print {body,main {background:white;margin:0;padding:0}nav {display:none}
+ .scroll {overflow:visible}th,td {min-width:0;font-size:9pt}h2,h3,h4 {break-after:avoid}}
+</style></head>
+<body><main>
+<h1>기술·UX 벤치마킹 리포트</h1>
+<p>오프라인 픽스처 · 대상 2개 · 최대 깊이 2 · 대상당 최대 20페이지</p>
+<nav aria-label="리포트 목차"><a href="#comparison">비교표</a><a href="#site-1">https://moru.example/</a><a href="#site-2">https://duru.example/</a><a href="#evidence">관측 근거</a></nav>
+<h2 id="comparison">벤치마킹 비교</h2>
+<div class="scroll"><table><thead><tr><th scope="col">비교 항목</th><th scope="col">https://moru.example/</th><th scope="col">https://duru.example/</th></tr></thead><tbody>
+<tr><td>수집한 화면 수 (전체)<small>한계 · 수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다.</small></td><td>4 <a class="ref" href="#e-1">근거 1</a> <a class="ref" href="#e-2">근거 2</a> <a class="ref" href="#e-3">근거 3</a> <a class="ref" href="#e-4">근거 4</a></td><td>4 <a class="ref" href="#e-5">근거 5</a> <a class="ref" href="#e-6">근거 6</a> <a class="ref" href="#e-7">근거 7</a> <a class="ref" href="#e-8">근거 8</a></td></tr>
+<tr><td>프레임워크 후보 (진입 화면)<small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td><td>Next.js <a class="ref" href="#e-9">근거 9</a> <a class="ref" href="#e-10">근거 10</a></td><td>Vue <a class="ref" href="#e-11">근거 11</a></td></tr>
+<tr><td>번들러 후보 (진입 화면)<small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td><td>webpack <a class="ref" href="#e-12">근거 12</a></td><td>Vite <a class="ref" href="#e-13">근거 13</a></td></tr>
+<tr><td>라이브러리 후보 (진입 화면)<small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td><td>관측 없음 <a class="ref" href="#e-14">근거 14</a></td><td>관측 없음 <a class="ref" href="#e-15">근거 15</a></td></tr>
+<tr><td>스크립트 자산 수 (진입 화면)<small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td><td>1 <a class="ref" href="#e-16">근거 16</a></td><td>1 <a class="ref" href="#e-17">근거 17</a></td></tr>
+<tr><td>스타일 자산 수 (진입 화면)<small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td><td>1 <a class="ref" href="#e-18">근거 18</a></td><td>1 <a class="ref" href="#e-19">근거 19</a></td></tr>
+<tr><td>이미지 포맷 후보 (진입 화면)<small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td><td>webp<br>jpeg <a class="ref" href="#e-20">근거 20</a> <a class="ref" href="#e-21">근거 21</a> <a class="ref" href="#e-22">근거 22</a></td><td>avif<br>png <a class="ref" href="#e-23">근거 23</a> <a class="ref" href="#e-24">근거 24</a> <a class="ref" href="#e-25">근거 25</a> <a class="ref" href="#e-26">근거 26</a> <a class="ref" href="#e-27">근거 27</a></td></tr>
+<tr><td>반응형 분기점 (진입 화면)<small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td><td>(min-width: 48rem)<br>(max-width: 420px) <a class="ref" href="#e-28">근거 28</a> <a class="ref" href="#e-29">근거 29</a></td><td>(min-width: 768px) <a class="ref" href="#e-30">근거 30</a></td></tr>
+<tr><td>API 호출 패턴 수 (진입 화면)<small>한계 · 메서드와 URL 패턴이 같으면 호출식과 요청 기록을 한 번만 셉니다. 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td><td>1 <a class="ref" href="#e-31">근거 31</a> <a class="ref" href="#e-32">근거 32</a></td><td>1 <a class="ref" href="#e-33">근거 33</a></td></tr>
+<tr><td>인증 헤더 이름 (진입 화면)<small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td><td>Authorization <a class="ref" href="#e-34">근거 34</a> <a class="ref" href="#e-35">근거 35</a></td><td>관측 없음 <a class="ref" href="#e-36">근거 36</a></td></tr>
+<tr><td>관측된 응답 스키마 유형 수 (진입 화면)<small>한계 · 요청 패턴·응답 상태·관측 스키마가 같은 기록은 한 번만 셉니다. 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td><td>1 <a class="ref" href="#e-37">근거 37</a></td><td>0 <a class="ref" href="#e-36">근거 36</a></td></tr>
+<tr><td>서버·CDN 응답 헤더 (진입 화면)<small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td><td>cf-cache-status DYNAMIC · server cloudflare <a class="ref" href="#e-38">근거 38</a> <a class="ref" href="#e-39">근거 39</a></td><td>server nginx <a class="ref" href="#e-40">근거 40</a></td></tr>
+<tr><td>참조 리소스 수 (진입 화면)<small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td><td>4 <a class="ref" href="#e-41">근거 41</a> <a class="ref" href="#e-42">근거 42</a> <a class="ref" href="#e-43">근거 43</a> <a class="ref" href="#e-44">근거 44</a> <a class="ref" href="#e-45">근거 45</a></td><td>4 <a class="ref" href="#e-46">근거 46</a> <a class="ref" href="#e-47">근거 47</a> <a class="ref" href="#e-48">근거 48</a> <a class="ref" href="#e-49">근거 49</a> <a class="ref" href="#e-50">근거 50</a></td></tr>
+<tr><td>요청 후보 도메인 수 (진입 화면)<small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td><td>3 <a class="ref" href="#e-51">근거 51</a></td><td>1 <a class="ref" href="#e-52">근거 52</a></td></tr>
+<tr><td>크기 확인분 합계 (B) (진입 화면)<small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td><td>3041 <a class="ref" href="#e-53">근거 53</a> <a class="ref" href="#e-54">근거 54</a> <a class="ref" href="#e-55">근거 55</a> <a class="ref" href="#e-56">근거 56</a> <a class="ref" href="#e-57">근거 57</a></td><td>3212 <a class="ref" href="#e-58">근거 58</a> <a class="ref" href="#e-59">근거 59</a> <a class="ref" href="#e-60">근거 60</a> <a class="ref" href="#e-61">근거 61</a> <a class="ref" href="#e-62">근거 62</a> <a class="ref" href="#e-63">근거 63</a></td></tr>
+<tr><td>크기 미확인 리소스 수 (진입 화면)<small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td><td>1 <a class="ref" href="#e-41">근거 41</a> <a class="ref" href="#e-64">근거 64</a></td><td>0 <a class="ref" href="#e-46">근거 46</a></td></tr>
+<tr><td>alt 누락 수 (진입 화면)<small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td><td>1 <a class="ref" href="#e-65">근거 65</a> <a class="ref" href="#e-66">근거 66</a></td><td>0 <a class="ref" href="#e-67">근거 67</a></td></tr>
+<tr><td>라벨 누락 수 (진입 화면)<small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td><td>1 <a class="ref" href="#e-68">근거 68</a> <a class="ref" href="#e-69">근거 69</a></td><td>0 <a class="ref" href="#e-70">근거 70</a></td></tr>
+<tr><td>제목 계층 점검 건수 (진입 화면)<small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td><td>1 <a class="ref" href="#e-71">근거 71</a> <a class="ref" href="#e-72">근거 72</a></td><td>0 <a class="ref" href="#e-73">근거 73</a></td></tr>
+<tr><td>명시된 색상 쌍의 최소 대비율 (진입 화면)<small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td><td>2.85 <a class="ref" href="#e-74">근거 74</a> <a class="ref" href="#e-75">근거 75</a></td><td>12.49 <a class="ref" href="#e-76">근거 76</a> <a class="ref" href="#e-77">근거 77</a></td></tr>
+</tbody></table></div>
+<h3>개선 시사점</h3>
+<div class="scroll"><table><thead><tr><th scope="col">관측에 따른 검토 사항</th></tr></thead><tbody>
+<tr><td>https://moru.example/의 1개 화면에서 1건을 확인했습니다. alt 속성이 없는 이미지의 용도를 확인해 설명을 작성하거나 장식 이미지로 표시하세요. <a class="ref" href="#e-78">근거 78</a><small>한계 · 방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다.</small></td></tr>
+<tr><td>https://moru.example/의 1개 화면에서 1건을 확인했습니다. 이름이 확인되지 않은 폼 컨트롤에 화면의 라벨을 연결하세요. <a class="ref" href="#e-79">근거 79</a><small>한계 · 방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다.</small></td></tr>
+<tr><td>https://moru.example/의 1개 화면에서 1건을 확인했습니다. 표시된 제목을 DOM 순서로 읽어 문서 제목과 하위 단계의 관계를 점검하세요. <a class="ref" href="#e-80">근거 80</a><small>한계 · 방문한 페이지별 건수입니다. 공통 템플릿의 같은 요소가 여러 화면에 나타날 수 있습니다.</small></td></tr>
+<tr><td>https://moru.example/의 리소스 1개는 크기가 비어 있습니다. 전송량을 비교하려면 이 응답의 크기를 추가로 측정하세요. <a class="ref" href="#e-41">근거 41</a> <a class="ref" href="#e-64">근거 64</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>https://moru.example/ 진입 화면의 alt 누락 수는 1개, https://duru.example/는 0개입니다. 이미지 용도와 대체 텍스트 작성 방식을 비교하세요. <a class="ref" href="#e-81">근거 81</a> <a class="ref" href="#e-82">근거 82</a><small>한계 · 각 진입 화면의 초기 HTML을 비교합니다. 화면별 콘텐츠 양과 역할이 다를 수 있습니다.</small></td></tr>
+</tbody></table></div>
+<h2 id="site-1">대상 1 · https://moru.example/</h2>
+<h3>화면 플로우와 진입 경로</h3>
+<div class="scroll"><table><thead><tr><th scope="col">항목</th><th scope="col">관측값 및 범위</th></tr></thead><tbody>
+<tr><td>수집 화면</td><td>https://moru.example/<br>https://moru.example/books<br>https://moru.example/about<br>https://moru.example/books/harbor <a class="ref" href="#e-1">근거 1</a> <a class="ref" href="#e-2">근거 2</a> <a class="ref" href="#e-3">근거 3</a> <a class="ref" href="#e-4">근거 4</a><small>한계 · 수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다.</small></td></tr>
+<tr><td>진입 경로</td><td>https://moru.example/<br>https://moru.example/ → https://moru.example/books<br>https://moru.example/ → https://moru.example/about<br>https://moru.example/ → https://moru.example/books → https://moru.example/books/harbor <a class="ref" href="#e-83">근거 83</a> <a class="ref" href="#e-84">근거 84</a> <a class="ref" href="#e-85">근거 85</a> <a class="ref" href="#e-86">근거 86</a><small>한계 · 너비 우선 탐색으로 최초 발견한 경로입니다. 실제 사용자 이동 순서나 방문 빈도는 알 수 없습니다.</small></td></tr>
+<tr><td>발견한 화면 연결</td><td>12개 <a class="ref" href="#e-87">근거 87</a><small>한계 · HTML 링크 기준입니다. 수집 경계 밖 목적지도 포함하며 클릭 이벤트로 이동하는 화면은 빠질 수 있습니다.</small></td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th scope="col">출발 화면</th><th scope="col">링크 문구</th><th scope="col">도착 화면</th><th scope="col">근거</th></tr></thead><tbody>
+<tr><td>https://moru.example/</td><td>모루서가</td><td>https://moru.example/</td><td><a class="ref" href="#e-88">근거 88</a></td></tr>
+<tr><td>https://moru.example/</td><td>책장</td><td>https://moru.example/books</td><td><a class="ref" href="#e-89">근거 89</a></td></tr>
+<tr><td>https://moru.example/</td><td>서가 소개</td><td>https://moru.example/about</td><td><a class="ref" href="#e-90">근거 90</a></td></tr>
+<tr><td>https://moru.example/</td><td>책장에서 더 보기</td><td>https://moru.example/books</td><td><a class="ref" href="#e-91">근거 91</a></td></tr>
+<tr><td>https://moru.example/books</td><td>첫 화면</td><td>https://moru.example/</td><td><a class="ref" href="#e-92">근거 92</a></td></tr>
+<tr><td>https://moru.example/books</td><td>서가 소개</td><td>https://moru.example/about</td><td><a class="ref" href="#e-93">근거 93</a></td></tr>
+<tr><td>https://moru.example/books</td><td>항구의 하루</td><td>https://moru.example/books/harbor</td><td><a class="ref" href="#e-94">근거 94</a></td></tr>
+<tr><td>https://moru.example/about</td><td>첫 화면</td><td>https://moru.example/</td><td><a class="ref" href="#e-95">근거 95</a></td></tr>
+<tr><td>https://moru.example/about</td><td>책장</td><td>https://moru.example/books</td><td><a class="ref" href="#e-96">근거 96</a></td></tr>
+<tr><td>https://moru.example/books/harbor</td><td>첫 화면</td><td>https://moru.example/</td><td><a class="ref" href="#e-97">근거 97</a></td></tr>
+<tr><td>https://moru.example/books/harbor</td><td>책장</td><td>https://moru.example/books</td><td><a class="ref" href="#e-98">근거 98</a></td></tr>
+<tr><td>https://moru.example/books/harbor</td><td>한지우의 작가 노트</td><td>https://moru.example/writers/han</td><td><a class="ref" href="#e-99">근거 99</a></td></tr>
+</tbody></table></div>
+<nav aria-label="화면별 분석"><a href="#site-1-page-1">모루서가 · 이달의 책</a><a href="#site-1-page-2">책장 · 모루서가</a><a href="#site-1-page-3">서가 소개 · 모루서가</a><a href="#site-1-page-4">항구의 하루 · 모루서가</a></nav>
+<h3 id="site-1-page-1">모루서가 · 이달의 책</h3>
+<p>깊이 0 · https://moru.example/</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>Next.js <a class="ref" href="#e-9">근거 9</a> <a class="ref" href="#e-10">근거 10</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>webpack <a class="ref" href="#e-12">근거 12</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-14">근거 14</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8<br>이름 viewport · 내용 width=device-width, initial-scale=1<br>이름 description · 내용 작은 출판사의 책을 만나는 모루서가 <a class="ref" href="#e-100">근거 100</a> <a class="ref" href="#e-101">근거 101</a> <a class="ref" href="#e-102">근거 102</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>1 <a class="ref" href="#e-16">근거 16</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>1 <a class="ref" href="#e-18">근거 18</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>webp<br>jpeg <a class="ref" href="#e-20">근거 20</a> <a class="ref" href="#e-21">근거 21</a> <a class="ref" href="#e-22">근거 22</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>(min-width: 48rem)<br>(max-width: 420px) <a class="ref" href="#e-28">근거 28</a> <a class="ref" href="#e-29">근거 29</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>호출 방식 fetch · 메서드 GET · 경로 패턴 https://moru.example/api/books<br>호출 방식 기록 · 메서드 GET · 경로 패턴 https://moru.example/api/books <a class="ref" href="#e-31">근거 31</a> <a class="ref" href="#e-32">근거 32</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>Authorization <a class="ref" href="#e-34">근거 34</a> <a class="ref" href="#e-35">근거 35</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>요청 경로 https://moru.example/api/books · status 200 · 응답 구조 {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;items&quot;: {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;id&quot;: {&quot;type&quot;: &quot;integer&quot;}, &quot;title&quot;: {&quot;type&quot;: &quot;string&quot;}, &quot;available&quot;: {&quot;type&quot;: &quot;boolean&quot;}}}}, &quot;next&quot;: {&quot;type&quot;: &quot;null&quot;}}} <a class="ref" href="#e-37">근거 37</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>cf-cache-status DYNAMIC · server cloudflare <a class="ref" href="#e-38">근거 38</a> <a class="ref" href="#e-39">근거 39</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>4 <a class="ref" href="#e-41">근거 41</a> <a class="ref" href="#e-42">근거 42</a> <a class="ref" href="#e-43">근거 43</a> <a class="ref" href="#e-44">근거 44</a> <a class="ref" href="#e-45">근거 45</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>3041 <a class="ref" href="#e-53">근거 53</a> <a class="ref" href="#e-54">근거 54</a> <a class="ref" href="#e-55">근거 55</a> <a class="ref" href="#e-56">근거 56</a> <a class="ref" href="#e-57">근거 57</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>1 <a class="ref" href="#e-41">근거 41</a> <a class="ref" href="#e-64">근거 64</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>3 <a class="ref" href="#e-51">근거 51</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>1 <a class="ref" href="#e-65">근거 65</a> <a class="ref" href="#e-66">근거 66</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>1 <a class="ref" href="#e-68">근거 68</a> <a class="ref" href="#e-69">근거 69</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 이달의 책<br>제목 수준 3 · 텍스트 항구의 하루 <a class="ref" href="#e-71">근거 71</a> <a class="ref" href="#e-103">근거 103</a> <a class="ref" href="#e-104">근거 104</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>1 <a class="ref" href="#e-71">근거 71</a> <a class="ref" href="#e-72">근거 72</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>요소 p (인라인 1) · 전경색 #999999 · 배경색 #ffffff · 대비율 2.85 <a class="ref" href="#e-74">근거 74</a> <a class="ref" href="#e-75">근거 75</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-1-page-2">책장 · 모루서가</h3>
+<p>깊이 1 · https://moru.example/books</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-105">근거 105</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-105">근거 105</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-105">근거 105</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-106">근거 106</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-107">근거 107</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>1 <a class="ref" href="#e-108">근거 108</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>webp <a class="ref" href="#e-109">근거 109</a> <a class="ref" href="#e-21">근거 21</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>(min-width: 48rem)<br>(max-width: 420px) <a class="ref" href="#e-28">근거 28</a> <a class="ref" href="#e-29">근거 29</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-110">근거 110</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-110">근거 110</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-110">근거 110</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>cf-cache-status DYNAMIC · server cloudflare <a class="ref" href="#e-111">근거 111</a> <a class="ref" href="#e-112">근거 112</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>2 <a class="ref" href="#e-113">근거 113</a> <a class="ref" href="#e-42">근거 42</a> <a class="ref" href="#e-44">근거 44</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>1550 <a class="ref" href="#e-114">근거 114</a> <a class="ref" href="#e-54">근거 54</a> <a class="ref" href="#e-56">근거 56</a> <a class="ref" href="#e-115">근거 115</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-113">근거 113</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>2 <a class="ref" href="#e-116">근거 116</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-117">근거 117</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-118">근거 118</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 책장<br>제목 수준 2 · 텍스트 편집자가 고른 책 <a class="ref" href="#e-119">근거 119</a> <a class="ref" href="#e-120">근거 120</a> <a class="ref" href="#e-121">근거 121</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-119">근거 119</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-122">근거 122</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-1-page-3">서가 소개 · 모루서가</h3>
+<p>깊이 1 · https://moru.example/about</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-123">근거 123</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-123">근거 123</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-123">근거 123</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-124">근거 124</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-125">근거 125</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>0 <a class="ref" href="#e-126">근거 126</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>관측 없음 <a class="ref" href="#e-127">근거 127</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>관측 없음 <a class="ref" href="#e-128">근거 128</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-129">근거 129</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-129">근거 129</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-129">근거 129</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>cf-cache-status DYNAMIC · server cloudflare <a class="ref" href="#e-130">근거 130</a> <a class="ref" href="#e-131">근거 131</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>0 <a class="ref" href="#e-132">근거 132</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>349 <a class="ref" href="#e-133">근거 133</a> <a class="ref" href="#e-134">근거 134</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-132">근거 132</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>1 <a class="ref" href="#e-135">근거 135</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-136">근거 136</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-137">근거 137</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 서가 소개 <a class="ref" href="#e-138">근거 138</a> <a class="ref" href="#e-139">근거 139</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-138">근거 138</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-140">근거 140</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-1-page-4">항구의 하루 · 모루서가</h3>
+<p>깊이 2 · https://moru.example/books/harbor</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-141">근거 141</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-141">근거 141</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-141">근거 141</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-142">근거 142</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-143">근거 143</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>0 <a class="ref" href="#e-144">근거 144</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>webp <a class="ref" href="#e-145">근거 145</a> <a class="ref" href="#e-21">근거 21</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>관측 없음 <a class="ref" href="#e-146">근거 146</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-147">근거 147</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-147">근거 147</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-147">근거 147</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>cf-cache-status DYNAMIC · server cloudflare <a class="ref" href="#e-148">근거 148</a> <a class="ref" href="#e-149">근거 149</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>1 <a class="ref" href="#e-150">근거 150</a> <a class="ref" href="#e-44">근거 44</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>1311 <a class="ref" href="#e-151">근거 151</a> <a class="ref" href="#e-56">근거 56</a> <a class="ref" href="#e-152">근거 152</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-150">근거 150</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>2 <a class="ref" href="#e-153">근거 153</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-154">근거 154</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-155">근거 155</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 항구의 하루 <a class="ref" href="#e-156">근거 156</a> <a class="ref" href="#e-157">근거 157</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-156">근거 156</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-158">근거 158</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h2 id="site-2">대상 2 · https://duru.example/</h2>
+<h3>화면 플로우와 진입 경로</h3>
+<div class="scroll"><table><thead><tr><th scope="col">항목</th><th scope="col">관측값 및 범위</th></tr></thead><tbody>
+<tr><td>수집 화면</td><td>https://duru.example/<br>https://duru.example/events<br>https://duru.example/visit<br>https://duru.example/events/studio <a class="ref" href="#e-5">근거 5</a> <a class="ref" href="#e-6">근거 6</a> <a class="ref" href="#e-7">근거 7</a> <a class="ref" href="#e-8">근거 8</a><small>한계 · 수집 한도 안에서 실제로 읽은 HTML 화면만 포함합니다.</small></td></tr>
+<tr><td>진입 경로</td><td>https://duru.example/<br>https://duru.example/ → https://duru.example/events<br>https://duru.example/ → https://duru.example/visit<br>https://duru.example/ → https://duru.example/events → https://duru.example/events/studio <a class="ref" href="#e-159">근거 159</a> <a class="ref" href="#e-160">근거 160</a> <a class="ref" href="#e-161">근거 161</a> <a class="ref" href="#e-162">근거 162</a><small>한계 · 너비 우선 탐색으로 최초 발견한 경로입니다. 실제 사용자 이동 순서나 방문 빈도는 알 수 없습니다.</small></td></tr>
+<tr><td>발견한 화면 연결</td><td>10개 <a class="ref" href="#e-163">근거 163</a><small>한계 · HTML 링크 기준입니다. 수집 경계 밖 목적지도 포함하며 클릭 이벤트로 이동하는 화면은 빠질 수 있습니다.</small></td></tr>
+</tbody></table></div>
+<div class="scroll"><table><thead><tr><th scope="col">출발 화면</th><th scope="col">링크 문구</th><th scope="col">도착 화면</th><th scope="col">근거</th></tr></thead><tbody>
+<tr><td>https://duru.example/</td><td>프로그램</td><td>https://duru.example/events</td><td><a class="ref" href="#e-164">근거 164</a></td></tr>
+<tr><td>https://duru.example/</td><td>방문 안내</td><td>https://duru.example/visit</td><td><a class="ref" href="#e-165">근거 165</a></td></tr>
+<tr><td>https://duru.example/</td><td>전체 일정 보기</td><td>https://duru.example/events</td><td><a class="ref" href="#e-166">근거 166</a></td></tr>
+<tr><td>https://duru.example/events</td><td>첫 화면</td><td>https://duru.example/</td><td><a class="ref" href="#e-167">근거 167</a></td></tr>
+<tr><td>https://duru.example/events</td><td>방문 안내</td><td>https://duru.example/visit</td><td><a class="ref" href="#e-168">근거 168</a></td></tr>
+<tr><td>https://duru.example/events</td><td>토요일 활판 인쇄</td><td>https://duru.example/events/studio</td><td><a class="ref" href="#e-169">근거 169</a></td></tr>
+<tr><td>https://duru.example/visit</td><td>첫 화면</td><td>https://duru.example/</td><td><a class="ref" href="#e-170">근거 170</a></td></tr>
+<tr><td>https://duru.example/visit</td><td>프로그램</td><td>https://duru.example/events</td><td><a class="ref" href="#e-171">근거 171</a></td></tr>
+<tr><td>https://duru.example/events/studio</td><td>첫 화면</td><td>https://duru.example/</td><td><a class="ref" href="#e-172">근거 172</a></td></tr>
+<tr><td>https://duru.example/events/studio</td><td>프로그램</td><td>https://duru.example/events</td><td><a class="ref" href="#e-173">근거 173</a></td></tr>
+</tbody></table></div>
+<nav aria-label="화면별 분석"><a href="#site-2-page-1">두루공방 · 이번 주 프로그램</a><a href="#site-2-page-2">프로그램 · 두루공방</a><a href="#site-2-page-3">방문 안내 · 두루공방</a><a href="#site-2-page-4">토요일 활판 인쇄 · 두루공방</a></nav>
+<h3 id="site-2-page-1">두루공방 · 이번 주 프로그램</h3>
+<p>깊이 0 · https://duru.example/</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>Vue <a class="ref" href="#e-11">근거 11</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>Vite <a class="ref" href="#e-13">근거 13</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-15">근거 15</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8<br>이름 viewport · 내용 width=device-width, initial-scale=1<br>이름 description · 내용 두루공방의 주간 프로그램과 방문 안내 <a class="ref" href="#e-174">근거 174</a> <a class="ref" href="#e-175">근거 175</a> <a class="ref" href="#e-176">근거 176</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>1 <a class="ref" href="#e-17">근거 17</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>1 <a class="ref" href="#e-19">근거 19</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>avif<br>png <a class="ref" href="#e-23">근거 23</a> <a class="ref" href="#e-24">근거 24</a> <a class="ref" href="#e-25">근거 25</a> <a class="ref" href="#e-26">근거 26</a> <a class="ref" href="#e-27">근거 27</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>(min-width: 768px) <a class="ref" href="#e-30">근거 30</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>호출 방식 XHR · 메서드 GET · 경로 패턴 https://duru.example/api/events?period={value} <a class="ref" href="#e-33">근거 33</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-36">근거 36</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-36">근거 36</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>server nginx <a class="ref" href="#e-40">근거 40</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>4 <a class="ref" href="#e-46">근거 46</a> <a class="ref" href="#e-47">근거 47</a> <a class="ref" href="#e-48">근거 48</a> <a class="ref" href="#e-49">근거 49</a> <a class="ref" href="#e-50">근거 50</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>3212 <a class="ref" href="#e-58">근거 58</a> <a class="ref" href="#e-59">근거 59</a> <a class="ref" href="#e-60">근거 60</a> <a class="ref" href="#e-61">근거 61</a> <a class="ref" href="#e-62">근거 62</a> <a class="ref" href="#e-63">근거 63</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-46">근거 46</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>1 <a class="ref" href="#e-52">근거 52</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-67">근거 67</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-70">근거 70</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 두루공방<br>제목 수준 2 · 텍스트 이번 주 프로그램 <a class="ref" href="#e-73">근거 73</a> <a class="ref" href="#e-177">근거 177</a> <a class="ref" href="#e-178">근거 178</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-73">근거 73</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>요소 p (인라인 1) · 전경색 #173a2e · 배경색 #ffffff · 대비율 12.49 <a class="ref" href="#e-76">근거 76</a> <a class="ref" href="#e-77">근거 77</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-2-page-2">프로그램 · 두루공방</h3>
+<p>깊이 1 · https://duru.example/events</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-179">근거 179</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-179">근거 179</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-179">근거 179</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-180">근거 180</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-181">근거 181</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>0 <a class="ref" href="#e-182">근거 182</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>관측 없음 <a class="ref" href="#e-183">근거 183</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>관측 없음 <a class="ref" href="#e-184">근거 184</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-185">근거 185</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-185">근거 185</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-185">근거 185</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>server nginx <a class="ref" href="#e-186">근거 186</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>0 <a class="ref" href="#e-187">근거 187</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>377 <a class="ref" href="#e-188">근거 188</a> <a class="ref" href="#e-189">근거 189</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-187">근거 187</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>1 <a class="ref" href="#e-190">근거 190</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-191">근거 191</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-192">근거 192</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 프로그램<br>제목 수준 2 · 텍스트 주간 일정 <a class="ref" href="#e-193">근거 193</a> <a class="ref" href="#e-194">근거 194</a> <a class="ref" href="#e-195">근거 195</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-193">근거 193</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-196">근거 196</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-2-page-3">방문 안내 · 두루공방</h3>
+<p>깊이 1 · https://duru.example/visit</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-197">근거 197</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-197">근거 197</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-197">근거 197</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-198">근거 198</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-199">근거 199</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>0 <a class="ref" href="#e-200">근거 200</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>관측 없음 <a class="ref" href="#e-201">근거 201</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>관측 없음 <a class="ref" href="#e-202">근거 202</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-203">근거 203</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-203">근거 203</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-203">근거 203</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>server nginx <a class="ref" href="#e-204">근거 204</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>0 <a class="ref" href="#e-205">근거 205</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>349 <a class="ref" href="#e-206">근거 206</a> <a class="ref" href="#e-207">근거 207</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-205">근거 205</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>1 <a class="ref" href="#e-208">근거 208</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-209">근거 209</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-210">근거 210</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 방문 안내 <a class="ref" href="#e-211">근거 211</a> <a class="ref" href="#e-212">근거 212</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-211">근거 211</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-213">근거 213</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h3 id="site-2-page-4">토요일 활판 인쇄 · 두루공방</h3>
+<p>깊이 2 · https://duru.example/events/studio</p>
+<h4>프론트엔드 스택</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>프레임워크 후보</td><td>관측 없음 <a class="ref" href="#e-214">근거 214</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>번들러 후보</td><td>관측 없음 <a class="ref" href="#e-214">근거 214</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>라이브러리 후보</td><td>관측 없음 <a class="ref" href="#e-214">근거 214</a><small>한계 · 표식은 사용 후보를 시사합니다. 버전·실행 여부·서버 내부 구성은 확인할 수 없습니다.</small></td></tr>
+<tr><td>메타태그</td><td>이름 charset · 내용 utf-8 <a class="ref" href="#e-215">근거 215</a><small>한계 · 초기 HTML 기준입니다. 일반 문서 메타데이터의 값만 최대 500자로 표시합니다.</small></td></tr>
+<tr><td>외부 스크립트 자산 수</td><td>0 <a class="ref" href="#e-216">근거 216</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>외부 스타일 자산 수</td><td>0 <a class="ref" href="#e-217">근거 217</a><small>한계 · 페이지별 고유 외부 URL 수입니다. 인라인 코드와 실행 중 추가되는 자산은 제외합니다.</small></td></tr>
+<tr><td>이미지 포맷 후보</td><td>관측 없음 <a class="ref" href="#e-218">근거 218</a><small>한계 · 확장자·선언 형식·확인된 Content-Type 기준 후보입니다. 이미지 바이너리를 디코딩하지 않습니다.</small></td></tr>
+<tr><td>반응형 너비 조건</td><td>관측 없음 <a class="ref" href="#e-219">근거 219</a><small>한계 · 너비에 명시된 px·em·rem 조건입니다. 실제 레이아웃 변화 및 장치별 렌더링은 측정하지 않습니다.</small></td></tr>
+</tbody></table></div>
+<h4>백엔드·API 구조</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>API 요청 패턴</td><td>관측 없음 <a class="ref" href="#e-220">근거 220</a><small>한계 · 호출식은 정적 후보이며 ‘기록’은 캡처된 요청입니다. 변수만 사용한 URL과 동적 호출은 놓칠 수 있습니다. 쿼리 값은 가립니다.</small></td></tr>
+<tr><td>인증·요청 검증 헤더 흔적</td><td>관측 없음 <a class="ref" href="#e-220">근거 220</a><small>한계 · 알려진 인증·요청 검증 헤더의 이름만 집계합니다. 서버의 인증 방식이나 인증 필수 여부는 알 수 없습니다.</small></td></tr>
+<tr><td>관측 응답 스키마</td><td>관측 없음 <a class="ref" href="#e-220">근거 220</a><small>한계 · 기록된 JSON 표본에서 관측한 형태입니다. 깊이 6, 객체별 필드 50개, 배열별 앞 12개로 제한하며 필수 여부를 추정하지 않습니다.</small></td></tr>
+<tr><td>서버·CDN 관련 응답 헤더</td><td>server nginx <a class="ref" href="#e-221">근거 221</a><small>한계 · 문서 응답 헤더의 선언값입니다. 중간 프록시와 원본 서버를 구별할 수 없습니다.</small></td></tr>
+</tbody></table></div>
+<h4>리소스·성능 추정</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>HTML에 선언된 외부 리소스 수</td><td>0 <a class="ref" href="#e-222">근거 222</a><small>한계 · 문서 자체는 제외한다. srcset 후보를 모두 세며 CSS·JS로 추가된 요청과 브라우저 캐시는 반영하지 않는다.</small></td></tr>
+<tr><td>크기를 확인한 본문 합계 (B)</td><td>416 <a class="ref" href="#e-223">근거 223</a> <a class="ref" href="#e-224">근거 224</a><small>한계 · HTML과 확인한 자산의 디코딩된 응답 본문만 더한다. 미확인 자산, 전송 압축 및 HTTP 헤더는 제외한다.</small></td></tr>
+<tr><td>크기 미확인 리소스 수</td><td>0 <a class="ref" href="#e-222">근거 222</a><small>한계 · 크롤러가 본문을 읽지 못한 리소스 수다. 브라우저에서 실제 요청했는지는 확인하지 않는다.</small></td></tr>
+<tr><td>요청 후보 호스트 수</td><td>1 <a class="ref" href="#e-225">근거 225</a><small>한계 · 문서와 참조된 자산의 URL 호스트명을 중복 제거한다. 포트 차이와 실행 중 추가 요청은 반영하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h4>접근성 점검</h4>
+<div class="scroll"><table><thead><tr><th scope="col">분석 항목</th><th scope="col">관측값·근거·한계</th></tr></thead><tbody>
+<tr><td>alt 속성이 없는 이미지 수</td><td>0 <a class="ref" href="#e-226">근거 226</a><small>한계 · alt 속성의 부재를 센다. 장식 이미지의 빈 alt는 허용하며 대체 텍스트의 의미는 평가하지 않는다.</small></td></tr>
+<tr><td>라벨을 확인하지 못한 폼 컨트롤 수</td><td>0 <a class="ref" href="#e-227">근거 227</a><small>한계 · 명시적·감싸는 label, aria-label, 텍스트가 있는 aria-labelledby 참조를 확인한다. 숨김·버튼형 입력은 제외한다. title, placeholder와 브라우저 접근성 트리는 평가하지 않는다.</small></td></tr>
+<tr><td>제목 순서 (H1–H3)</td><td>제목 수준 1 · 텍스트 토요일 활판 인쇄<br>제목 수준 2 · 텍스트 참가 안내 <a class="ref" href="#e-228">근거 228</a> <a class="ref" href="#e-229">근거 229</a> <a class="ref" href="#e-230">근거 230</a><small>한계 · DOM 순서의 H1–H3만 포함한다. CSS 표시 여부와 ARIA 제목은 확인하지 않는다.</small></td></tr>
+<tr><td>제목 계층 점검 사항 수</td><td>0 <a class="ref" href="#e-228">근거 228</a><small>한계 · H1 부재, 추가 H1, 첫 제목 또는 하위 제목의 단계 생략을 각각 센다. 문서 구조 검토를 위한 규칙이다.</small></td></tr>
+<tr><td>명시된 CSS 색상 쌍의 대비율</td><td>관측 없음 <a class="ref" href="#e-231">근거 231</a><small>한계 · 같은 선언 블록의 불투명 sRGB 글자색·배경색으로 WCAG 상대 휘도 대비율을 계산한다. 중첩 규칙, 상속, 선택자 적용 여부, 배경 이미지 합성 및 최종 렌더링은 평가하지 않는다.</small></td></tr>
+</tbody></table></div>
+<h2 id="evidence">관측 근거</h2>
+<p id="e-1"><strong>근거 1</strong> · https://moru.example/<br>HTTP 200 · 탐색 깊이 0</p>
+<p id="e-2"><strong>근거 2</strong> · https://moru.example/books<br>HTTP 200 · 탐색 깊이 1</p>
+<p id="e-3"><strong>근거 3</strong> · https://moru.example/about<br>HTTP 200 · 탐색 깊이 1</p>
+<p id="e-4"><strong>근거 4</strong> · https://moru.example/books/harbor<br>HTTP 200 · 탐색 깊이 2</p>
+<p id="e-5"><strong>근거 5</strong> · https://duru.example/<br>HTTP 200 · 탐색 깊이 0</p>
+<p id="e-6"><strong>근거 6</strong> · https://duru.example/events<br>HTTP 200 · 탐색 깊이 1</p>
+<p id="e-7"><strong>근거 7</strong> · https://duru.example/visit<br>HTTP 200 · 탐색 깊이 1</p>
+<p id="e-8"><strong>근거 8</strong> · https://duru.example/events/studio<br>HTTP 200 · 탐색 깊이 2</p>
+<p id="e-9"><strong>근거 9</strong> · https://moru.example/<br>Next.js 후보 · 선택자 script#__NEXT_DATA__ 일치</p>
+<p id="e-10"><strong>근거 10</strong> · https://moru.example/<br>Next.js 후보 · 자산 경로 /_next/static/</p>
+<p id="e-11"><strong>근거 11</strong> · https://duru.example/<br>Vue 후보 · 선택자 [data-v-app], [data-server-rendered=&#x27;true&#x27;][data-vue-ssr-id] 일치</p>
+<p id="e-12"><strong>근거 12</strong> · https://moru.example/_next/static/chunks/catalog.js<br>webpack 후보 · JS 표식 webpackChunk_N_E</p>
+<p id="e-13"><strong>근거 13</strong> · https://duru.example/assets/app.js<br>Vite 후보 · JS 표식 import.meta.env</p>
+<p id="e-14"><strong>근거 14</strong> · https://moru.example/<br>HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사</p>
+<p id="e-15"><strong>근거 15</strong> · https://duru.example/<br>HTML DOM·자산 경로와 읽은 JS 본문 1개에서 알려진 표식 검사</p>
+<p id="e-16"><strong>근거 16</strong> · https://moru.example/<br>HTML 연결 script 자산 https://moru.example/_next/static/chunks/catalog.js</p>
+<p id="e-17"><strong>근거 17</strong> · https://duru.example/<br>HTML 연결 script 자산 https://duru.example/assets/app.js</p>
+<p id="e-18"><strong>근거 18</strong> · https://moru.example/<br>HTML 연결 style 자산 https://moru.example/styles/shelf.css</p>
+<p id="e-19"><strong>근거 19</strong> · https://duru.example/<br>HTML 연결 style 자산 https://duru.example/assets/workshop.css</p>
+<p id="e-20"><strong>근거 20</strong> · https://moru.example/<br>이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp</p>
+<p id="e-21"><strong>근거 21</strong> · https://covers.moru.example/harbor.webp<br>Content-Type image/webp</p>
+<p id="e-22"><strong>근거 22</strong> · https://moru.example/<br>이미지 경로 확장자 .jpg · https://media.moru.example/porch.jpg</p>
+<p id="e-23"><strong>근거 23</strong> · https://duru.example/<br>이미지 경로 확장자 .avif · https://duru.example/images/studio.avif</p>
+<p id="e-24"><strong>근거 24</strong> · https://duru.example/images/studio.avif<br>Content-Type image/avif</p>
+<p id="e-25"><strong>근거 25</strong> · https://duru.example/<br>이미지 경로 확장자 .png · https://duru.example/images/studio.png</p>
+<p id="e-26"><strong>근거 26</strong> · https://duru.example/images/studio.png<br>Content-Type image/png</p>
+<p id="e-27"><strong>근거 27</strong> · https://duru.example/<br>picture source type=image/avif</p>
+<p id="e-28"><strong>근거 28</strong> · https://moru.example/styles/shelf.css<br>CSS @media (min-width: 48rem)</p>
+<p id="e-29"><strong>근거 29</strong> · https://moru.example/styles/shelf.css<br>CSS @media (max-width: 420px)</p>
+<p id="e-30"><strong>근거 30</strong> · https://duru.example/assets/workshop.css<br>CSS @media (min-width: 768px)</p>
+<p id="e-31"><strong>근거 31</strong> · https://moru.example/_next/static/chunks/catalog.js<br>6행 fetch 호출식 · GET https://moru.example/api/books</p>
+<p id="e-32"><strong>근거 32</strong> · https://moru.example/<br>페이지에 연결된 요청 스냅샷 · GET https://moru.example/api/books · HTTP 200</p>
+<p id="e-33"><strong>근거 33</strong> · https://duru.example/assets/app.js<br>4행 XHR 호출식 · GET https://duru.example/api/events?period={value}</p>
+<p id="e-34"><strong>근거 34</strong> · https://moru.example/_next/static/chunks/catalog.js<br>5행 fetch 요청 헤더 이름 Authorization</p>
+<p id="e-35"><strong>근거 35</strong> · https://moru.example/api/books<br>기록된 요청 헤더 이름 Authorization</p>
+<p id="e-36"><strong>근거 36</strong> · https://duru.example/<br>읽은 JS 본문 1개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-37"><strong>근거 37</strong> · https://moru.example/api/books<br>기록 응답 HTTP 200, application/json, 본문 170바이트 · JSON 필드와 자료형 관측</p>
+<p id="e-38"><strong>근거 38</strong> · https://moru.example/<br>HTTP 200 · cf-cache-status: DYNAMIC</p>
+<p id="e-39"><strong>근거 39</strong> · https://moru.example/<br>HTTP 200 · server: cloudflare</p>
+<p id="e-40"><strong>근거 40</strong> · https://duru.example/<br>HTTP 200 · server: nginx</p>
+<p id="e-41"><strong>근거 41</strong> · https://moru.example/<br>HTML에서 해석한 고유 리소스 URL 4개</p>
+<p id="e-42"><strong>근거 42</strong> · https://moru.example/styles/shelf.css<br>HTML 리소스 참조 (style)</p>
+<p id="e-43"><strong>근거 43</strong> · https://moru.example/_next/static/chunks/catalog.js<br>HTML 리소스 참조 (script)</p>
+<p id="e-44"><strong>근거 44</strong> · https://covers.moru.example/harbor.webp<br>HTML 리소스 참조 (image)</p>
+<p id="e-45"><strong>근거 45</strong> · https://media.moru.example/porch.jpg<br>HTML 리소스 참조 (image)</p>
+<p id="e-46"><strong>근거 46</strong> · https://duru.example/<br>HTML에서 해석한 고유 리소스 URL 4개</p>
+<p id="e-47"><strong>근거 47</strong> · https://duru.example/assets/workshop.css<br>HTML 리소스 참조 (style)</p>
+<p id="e-48"><strong>근거 48</strong> · https://duru.example/assets/app.js<br>HTML 리소스 참조 (script)</p>
+<p id="e-49"><strong>근거 49</strong> · https://duru.example/images/studio.avif<br>HTML 리소스 참조 (image)</p>
+<p id="e-50"><strong>근거 50</strong> · https://duru.example/images/studio.png<br>HTML 리소스 참조 (image)</p>
+<p id="e-51"><strong>근거 51</strong> · https://moru.example/<br>문서·자산 호스트: covers.moru.example, media.moru.example, moru.example</p>
+<p id="e-52"><strong>근거 52</strong> · https://duru.example/<br>문서·자산 호스트: duru.example</p>
+<p id="e-53"><strong>근거 53</strong> · https://moru.example/<br>HTML 본문 1,400 B</p>
+<p id="e-54"><strong>근거 54</strong> · https://moru.example/styles/shelf.css<br>수집된 본문 278 B</p>
+<p id="e-55"><strong>근거 55</strong> · https://moru.example/_next/static/chunks/catalog.js<br>수집된 본문 595 B</p>
+<p id="e-56"><strong>근거 56</strong> · https://covers.moru.example/harbor.webp<br>수집된 본문 768 B</p>
+<p id="e-57"><strong>근거 57</strong> · https://moru.example/<br>바이트 합계에서 제외한 미수집 리소스 1개</p>
+<p id="e-58"><strong>근거 58</strong> · https://duru.example/<br>HTML 본문 1,163 B</p>
+<p id="e-59"><strong>근거 59</strong> · https://duru.example/assets/workshop.css<br>수집된 본문 242 B</p>
+<p id="e-60"><strong>근거 60</strong> · https://duru.example/assets/app.js<br>수집된 본문 354 B</p>
+<p id="e-61"><strong>근거 61</strong> · https://duru.example/images/studio.avif<br>수집된 본문 694 B</p>
+<p id="e-62"><strong>근거 62</strong> · https://duru.example/images/studio.png<br>수집된 본문 759 B</p>
+<p id="e-63"><strong>근거 63</strong> · https://duru.example/<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-64"><strong>근거 64</strong> · https://media.moru.example/porch.jpg<br>응답 본문 크기를 확인할 수 없음</p>
+<p id="e-65"><strong>근거 65</strong> · https://moru.example/<br>img 요소 2개 검사</p>
+<p id="e-66"><strong>근거 66</strong> · https://moru.example/<br>img 1 · alt 속성 없음 · src=https://covers.moru.example/harbor.webp</p>
+<p id="e-67"><strong>근거 67</strong> · https://duru.example/<br>img 요소 1개 검사</p>
+<p id="e-68"><strong>근거 68</strong> · https://moru.example/<br>입력·선택 컨트롤 1개 검사</p>
+<p id="e-69"><strong>근거 69</strong> · https://moru.example/<br>컨트롤 1 · input[name=q] · 연결된 라벨 텍스트 없음</p>
+<p id="e-70"><strong>근거 70</strong> · https://duru.example/<br>입력·선택 컨트롤 1개 검사</p>
+<p id="e-71"><strong>근거 71</strong> · https://moru.example/<br>H1–H3 요소 2개 중 H1 1개</p>
+<p id="e-72"><strong>근거 72</strong> · https://moru.example/<br>제목 2 · H3 · 항구의 하루 · H1 다음에 중간 단계 생략</p>
+<p id="e-73"><strong>근거 73</strong> · https://duru.example/<br>H1–H3 요소 2개 중 H1 1개</p>
+<p id="e-74"><strong>근거 74</strong> · https://moru.example/<br>인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개</p>
+<p id="e-75"><strong>근거 75</strong> · https://moru.example/<br>p (인라인 1) · 글자 #999999 / 배경 #ffffff · 대비율 2.85:1</p>
+<p id="e-76"><strong>근거 76</strong> · https://duru.example/<br>인라인·스타일시트의 선언 블록 4개에서 계산 가능한 색상 쌍 1개</p>
+<p id="e-77"><strong>근거 77</strong> · https://duru.example/<br>p (인라인 1) · 글자 #173a2e / 배경 #ffffff · 대비율 12.49:1</p>
+<p id="e-78"><strong>근거 78</strong> · https://moru.example/<br>missing_alt = 1</p>
+<p id="e-79"><strong>근거 79</strong> · https://moru.example/<br>missing_label = 1</p>
+<p id="e-80"><strong>근거 80</strong> · https://moru.example/<br>heading_issues = 1</p>
+<p id="e-81"><strong>근거 81</strong> · https://moru.example/<br>alt 누락 1개</p>
+<p id="e-82"><strong>근거 82</strong> · https://duru.example/<br>alt 누락 0개</p>
+<p id="e-83"><strong>근거 83</strong> · https://moru.example/<br>https://moru.example/</p>
+<p id="e-84"><strong>근거 84</strong> · https://moru.example/books<br>https://moru.example/ → https://moru.example/books</p>
+<p id="e-85"><strong>근거 85</strong> · https://moru.example/about<br>https://moru.example/ → https://moru.example/about</p>
+<p id="e-86"><strong>근거 86</strong> · https://moru.example/books/harbor<br>https://moru.example/ → https://moru.example/books → https://moru.example/books/harbor</p>
+<p id="e-87"><strong>근거 87</strong> · https://moru.example/<br>수집된 HTML 문서 4개, 발견한 내부 링크 관계 12개</p>
+<p id="e-88"><strong>근거 88</strong> · https://moru.example/<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-89"><strong>근거 89</strong> · https://moru.example/<br>&lt;a href=&#x27;/books&#x27;&gt;</p>
+<p id="e-90"><strong>근거 90</strong> · https://moru.example/<br>&lt;a href=&#x27;/about&#x27;&gt;</p>
+<p id="e-91"><strong>근거 91</strong> · https://moru.example/<br>&lt;a href=&#x27;/books#picks&#x27;&gt;</p>
+<p id="e-92"><strong>근거 92</strong> · https://moru.example/books<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-93"><strong>근거 93</strong> · https://moru.example/books<br>&lt;a href=&#x27;/about&#x27;&gt;</p>
+<p id="e-94"><strong>근거 94</strong> · https://moru.example/books<br>&lt;a href=&#x27;/books/harbor&#x27;&gt;</p>
+<p id="e-95"><strong>근거 95</strong> · https://moru.example/about<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-96"><strong>근거 96</strong> · https://moru.example/about<br>&lt;a href=&#x27;/books&#x27;&gt;</p>
+<p id="e-97"><strong>근거 97</strong> · https://moru.example/books/harbor<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-98"><strong>근거 98</strong> · https://moru.example/books/harbor<br>&lt;a href=&#x27;/books&#x27;&gt;</p>
+<p id="e-99"><strong>근거 99</strong> · https://moru.example/books/harbor<br>&lt;a href=&#x27;/writers/han&#x27;&gt;</p>
+<p id="e-100"><strong>근거 100</strong> · https://moru.example/<br>meta charset = utf-8</p>
+<p id="e-101"><strong>근거 101</strong> · https://moru.example/<br>meta viewport = width=device-width, initial-scale=1</p>
+<p id="e-102"><strong>근거 102</strong> · https://moru.example/<br>meta description = 작은 출판사의 책을 만나는 모루서가</p>
+<p id="e-103"><strong>근거 103</strong> · https://moru.example/<br>제목 1 · H1 · 이달의 책</p>
+<p id="e-104"><strong>근거 104</strong> · https://moru.example/<br>제목 2 · H3 · 항구의 하루</p>
+<p id="e-105"><strong>근거 105</strong> · https://moru.example/books<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-106"><strong>근거 106</strong> · https://moru.example/books<br>meta charset = utf-8</p>
+<p id="e-107"><strong>근거 107</strong> · https://moru.example/books<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-108"><strong>근거 108</strong> · https://moru.example/books<br>HTML 연결 style 자산 https://moru.example/styles/shelf.css</p>
+<p id="e-109"><strong>근거 109</strong> · https://moru.example/books<br>이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp</p>
+<p id="e-110"><strong>근거 110</strong> · https://moru.example/books<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-111"><strong>근거 111</strong> · https://moru.example/books<br>HTTP 200 · cf-cache-status: DYNAMIC</p>
+<p id="e-112"><strong>근거 112</strong> · https://moru.example/books<br>HTTP 200 · server: cloudflare</p>
+<p id="e-113"><strong>근거 113</strong> · https://moru.example/books<br>HTML에서 해석한 고유 리소스 URL 2개</p>
+<p id="e-114"><strong>근거 114</strong> · https://moru.example/books<br>HTML 본문 504 B</p>
+<p id="e-115"><strong>근거 115</strong> · https://moru.example/books<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-116"><strong>근거 116</strong> · https://moru.example/books<br>문서·자산 호스트: covers.moru.example, moru.example</p>
+<p id="e-117"><strong>근거 117</strong> · https://moru.example/books<br>img 요소 1개 검사</p>
+<p id="e-118"><strong>근거 118</strong> · https://moru.example/books<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-119"><strong>근거 119</strong> · https://moru.example/books<br>H1–H3 요소 2개 중 H1 1개</p>
+<p id="e-120"><strong>근거 120</strong> · https://moru.example/books<br>제목 1 · H1 · 책장</p>
+<p id="e-121"><strong>근거 121</strong> · https://moru.example/books<br>제목 2 · H2 · 편집자가 고른 책</p>
+<p id="e-122"><strong>근거 122</strong> · https://moru.example/books<br>인라인·스타일시트의 선언 블록 3개에서 계산 가능한 색상 쌍 0개</p>
+<p id="e-123"><strong>근거 123</strong> · https://moru.example/about<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-124"><strong>근거 124</strong> · https://moru.example/about<br>meta charset = utf-8</p>
+<p id="e-125"><strong>근거 125</strong> · https://moru.example/about<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-126"><strong>근거 126</strong> · https://moru.example/about<br>HTML에 연결된 style 자산 0개</p>
+<p id="e-127"><strong>근거 127</strong> · https://moru.example/about<br>이미지 URL·수집된 MIME·picture source 검사</p>
+<p id="e-128"><strong>근거 128</strong> · https://moru.example/about<br>HTML media 속성과 CSS 본문 0개 검사</p>
+<p id="e-129"><strong>근거 129</strong> · https://moru.example/about<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-130"><strong>근거 130</strong> · https://moru.example/about<br>HTTP 200 · cf-cache-status: DYNAMIC</p>
+<p id="e-131"><strong>근거 131</strong> · https://moru.example/about<br>HTTP 200 · server: cloudflare</p>
+<p id="e-132"><strong>근거 132</strong> · https://moru.example/about<br>HTML에서 해석한 고유 리소스 URL 0개</p>
+<p id="e-133"><strong>근거 133</strong> · https://moru.example/about<br>HTML 본문 349 B</p>
+<p id="e-134"><strong>근거 134</strong> · https://moru.example/about<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-135"><strong>근거 135</strong> · https://moru.example/about<br>문서·자산 호스트: moru.example</p>
+<p id="e-136"><strong>근거 136</strong> · https://moru.example/about<br>img 요소 0개 검사</p>
+<p id="e-137"><strong>근거 137</strong> · https://moru.example/about<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-138"><strong>근거 138</strong> · https://moru.example/about<br>H1–H3 요소 1개 중 H1 1개</p>
+<p id="e-139"><strong>근거 139</strong> · https://moru.example/about<br>제목 1 · H1 · 서가 소개</p>
+<p id="e-140"><strong>근거 140</strong> · https://moru.example/about<br>인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개</p>
+<p id="e-141"><strong>근거 141</strong> · https://moru.example/books/harbor<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-142"><strong>근거 142</strong> · https://moru.example/books/harbor<br>meta charset = utf-8</p>
+<p id="e-143"><strong>근거 143</strong> · https://moru.example/books/harbor<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-144"><strong>근거 144</strong> · https://moru.example/books/harbor<br>HTML에 연결된 style 자산 0개</p>
+<p id="e-145"><strong>근거 145</strong> · https://moru.example/books/harbor<br>이미지 경로 확장자 .webp · https://covers.moru.example/harbor.webp</p>
+<p id="e-146"><strong>근거 146</strong> · https://moru.example/books/harbor<br>HTML media 속성과 CSS 본문 0개 검사</p>
+<p id="e-147"><strong>근거 147</strong> · https://moru.example/books/harbor<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-148"><strong>근거 148</strong> · https://moru.example/books/harbor<br>HTTP 200 · cf-cache-status: DYNAMIC</p>
+<p id="e-149"><strong>근거 149</strong> · https://moru.example/books/harbor<br>HTTP 200 · server: cloudflare</p>
+<p id="e-150"><strong>근거 150</strong> · https://moru.example/books/harbor<br>HTML에서 해석한 고유 리소스 URL 1개</p>
+<p id="e-151"><strong>근거 151</strong> · https://moru.example/books/harbor<br>HTML 본문 543 B</p>
+<p id="e-152"><strong>근거 152</strong> · https://moru.example/books/harbor<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-153"><strong>근거 153</strong> · https://moru.example/books/harbor<br>문서·자산 호스트: covers.moru.example, moru.example</p>
+<p id="e-154"><strong>근거 154</strong> · https://moru.example/books/harbor<br>img 요소 1개 검사</p>
+<p id="e-155"><strong>근거 155</strong> · https://moru.example/books/harbor<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-156"><strong>근거 156</strong> · https://moru.example/books/harbor<br>H1–H3 요소 1개 중 H1 1개</p>
+<p id="e-157"><strong>근거 157</strong> · https://moru.example/books/harbor<br>제목 1 · H1 · 항구의 하루</p>
+<p id="e-158"><strong>근거 158</strong> · https://moru.example/books/harbor<br>인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개</p>
+<p id="e-159"><strong>근거 159</strong> · https://duru.example/<br>https://duru.example/</p>
+<p id="e-160"><strong>근거 160</strong> · https://duru.example/events<br>https://duru.example/ → https://duru.example/events</p>
+<p id="e-161"><strong>근거 161</strong> · https://duru.example/visit<br>https://duru.example/ → https://duru.example/visit</p>
+<p id="e-162"><strong>근거 162</strong> · https://duru.example/events/studio<br>https://duru.example/ → https://duru.example/events → https://duru.example/events/studio</p>
+<p id="e-163"><strong>근거 163</strong> · https://duru.example/<br>수집된 HTML 문서 4개, 발견한 내부 링크 관계 10개</p>
+<p id="e-164"><strong>근거 164</strong> · https://duru.example/<br>&lt;a href=&#x27;/events&#x27;&gt;</p>
+<p id="e-165"><strong>근거 165</strong> · https://duru.example/<br>&lt;a href=&#x27;/visit&#x27;&gt;</p>
+<p id="e-166"><strong>근거 166</strong> · https://duru.example/<br>&lt;a href=&#x27;/events#schedule&#x27;&gt;</p>
+<p id="e-167"><strong>근거 167</strong> · https://duru.example/events<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-168"><strong>근거 168</strong> · https://duru.example/events<br>&lt;a href=&#x27;/visit&#x27;&gt;</p>
+<p id="e-169"><strong>근거 169</strong> · https://duru.example/events<br>&lt;a href=&#x27;/events/studio&#x27;&gt;</p>
+<p id="e-170"><strong>근거 170</strong> · https://duru.example/visit<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-171"><strong>근거 171</strong> · https://duru.example/visit<br>&lt;a href=&#x27;/events&#x27;&gt;</p>
+<p id="e-172"><strong>근거 172</strong> · https://duru.example/events/studio<br>&lt;a href=&#x27;/&#x27;&gt;</p>
+<p id="e-173"><strong>근거 173</strong> · https://duru.example/events/studio<br>&lt;a href=&#x27;/events&#x27;&gt;</p>
+<p id="e-174"><strong>근거 174</strong> · https://duru.example/<br>meta charset = utf-8</p>
+<p id="e-175"><strong>근거 175</strong> · https://duru.example/<br>meta viewport = width=device-width, initial-scale=1</p>
+<p id="e-176"><strong>근거 176</strong> · https://duru.example/<br>meta description = 두루공방의 주간 프로그램과 방문 안내</p>
+<p id="e-177"><strong>근거 177</strong> · https://duru.example/<br>제목 1 · H1 · 두루공방</p>
+<p id="e-178"><strong>근거 178</strong> · https://duru.example/<br>제목 2 · H2 · 이번 주 프로그램</p>
+<p id="e-179"><strong>근거 179</strong> · https://duru.example/events<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-180"><strong>근거 180</strong> · https://duru.example/events<br>meta charset = utf-8</p>
+<p id="e-181"><strong>근거 181</strong> · https://duru.example/events<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-182"><strong>근거 182</strong> · https://duru.example/events<br>HTML에 연결된 style 자산 0개</p>
+<p id="e-183"><strong>근거 183</strong> · https://duru.example/events<br>이미지 URL·수집된 MIME·picture source 검사</p>
+<p id="e-184"><strong>근거 184</strong> · https://duru.example/events<br>HTML media 속성과 CSS 본문 0개 검사</p>
+<p id="e-185"><strong>근거 185</strong> · https://duru.example/events<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-186"><strong>근거 186</strong> · https://duru.example/events<br>HTTP 200 · server: nginx</p>
+<p id="e-187"><strong>근거 187</strong> · https://duru.example/events<br>HTML에서 해석한 고유 리소스 URL 0개</p>
+<p id="e-188"><strong>근거 188</strong> · https://duru.example/events<br>HTML 본문 377 B</p>
+<p id="e-189"><strong>근거 189</strong> · https://duru.example/events<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-190"><strong>근거 190</strong> · https://duru.example/events<br>문서·자산 호스트: duru.example</p>
+<p id="e-191"><strong>근거 191</strong> · https://duru.example/events<br>img 요소 0개 검사</p>
+<p id="e-192"><strong>근거 192</strong> · https://duru.example/events<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-193"><strong>근거 193</strong> · https://duru.example/events<br>H1–H3 요소 2개 중 H1 1개</p>
+<p id="e-194"><strong>근거 194</strong> · https://duru.example/events<br>제목 1 · H1 · 프로그램</p>
+<p id="e-195"><strong>근거 195</strong> · https://duru.example/events<br>제목 2 · H2 · 주간 일정</p>
+<p id="e-196"><strong>근거 196</strong> · https://duru.example/events<br>인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개</p>
+<p id="e-197"><strong>근거 197</strong> · https://duru.example/visit<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-198"><strong>근거 198</strong> · https://duru.example/visit<br>meta charset = utf-8</p>
+<p id="e-199"><strong>근거 199</strong> · https://duru.example/visit<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-200"><strong>근거 200</strong> · https://duru.example/visit<br>HTML에 연결된 style 자산 0개</p>
+<p id="e-201"><strong>근거 201</strong> · https://duru.example/visit<br>이미지 URL·수집된 MIME·picture source 검사</p>
+<p id="e-202"><strong>근거 202</strong> · https://duru.example/visit<br>HTML media 속성과 CSS 본문 0개 검사</p>
+<p id="e-203"><strong>근거 203</strong> · https://duru.example/visit<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-204"><strong>근거 204</strong> · https://duru.example/visit<br>HTTP 200 · server: nginx</p>
+<p id="e-205"><strong>근거 205</strong> · https://duru.example/visit<br>HTML에서 해석한 고유 리소스 URL 0개</p>
+<p id="e-206"><strong>근거 206</strong> · https://duru.example/visit<br>HTML 본문 349 B</p>
+<p id="e-207"><strong>근거 207</strong> · https://duru.example/visit<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-208"><strong>근거 208</strong> · https://duru.example/visit<br>문서·자산 호스트: duru.example</p>
+<p id="e-209"><strong>근거 209</strong> · https://duru.example/visit<br>img 요소 0개 검사</p>
+<p id="e-210"><strong>근거 210</strong> · https://duru.example/visit<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-211"><strong>근거 211</strong> · https://duru.example/visit<br>H1–H3 요소 1개 중 H1 1개</p>
+<p id="e-212"><strong>근거 212</strong> · https://duru.example/visit<br>제목 1 · H1 · 방문 안내</p>
+<p id="e-213"><strong>근거 213</strong> · https://duru.example/visit<br>인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개</p>
+<p id="e-214"><strong>근거 214</strong> · https://duru.example/events/studio<br>HTML DOM·자산 경로와 읽은 JS 본문 0개에서 알려진 표식 검사</p>
+<p id="e-215"><strong>근거 215</strong> · https://duru.example/events/studio<br>meta charset = utf-8</p>
+<p id="e-216"><strong>근거 216</strong> · https://duru.example/events/studio<br>HTML에 연결된 script 자산 0개</p>
+<p id="e-217"><strong>근거 217</strong> · https://duru.example/events/studio<br>HTML에 연결된 style 자산 0개</p>
+<p id="e-218"><strong>근거 218</strong> · https://duru.example/events/studio<br>이미지 URL·수집된 MIME·picture source 검사</p>
+<p id="e-219"><strong>근거 219</strong> · https://duru.example/events/studio<br>HTML media 속성과 CSS 본문 0개 검사</p>
+<p id="e-220"><strong>근거 220</strong> · https://duru.example/events/studio<br>읽은 JS 본문 0개와 페이지에 연결된 요청·응답 스냅샷 0개 검사</p>
+<p id="e-221"><strong>근거 221</strong> · https://duru.example/events/studio<br>HTTP 200 · server: nginx</p>
+<p id="e-222"><strong>근거 222</strong> · https://duru.example/events/studio<br>HTML에서 해석한 고유 리소스 URL 0개</p>
+<p id="e-223"><strong>근거 223</strong> · https://duru.example/events/studio<br>HTML 본문 416 B</p>
+<p id="e-224"><strong>근거 224</strong> · https://duru.example/events/studio<br>바이트 합계에서 제외한 미수집 리소스 0개</p>
+<p id="e-225"><strong>근거 225</strong> · https://duru.example/events/studio<br>문서·자산 호스트: duru.example</p>
+<p id="e-226"><strong>근거 226</strong> · https://duru.example/events/studio<br>img 요소 0개 검사</p>
+<p id="e-227"><strong>근거 227</strong> · https://duru.example/events/studio<br>입력·선택 컨트롤 0개 검사</p>
+<p id="e-228"><strong>근거 228</strong> · https://duru.example/events/studio<br>H1–H3 요소 2개 중 H1 1개</p>
+<p id="e-229"><strong>근거 229</strong> · https://duru.example/events/studio<br>제목 1 · H1 · 토요일 활판 인쇄</p>
+<p id="e-230"><strong>근거 230</strong> · https://duru.example/events/studio<br>제목 2 · H2 · 참가 안내</p>
+<p id="e-231"><strong>근거 231</strong> · https://duru.example/events/studio<br>인라인·스타일시트의 선언 블록 0개에서 계산 가능한 색상 쌍 0개</p>
+</main></body></html>
