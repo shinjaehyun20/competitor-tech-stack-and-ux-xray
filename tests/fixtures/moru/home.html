@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="작은 출판사의 책을 만나는 모루서가">
+  <title>모루서가 · 이달의 책</title>
+  <link rel="stylesheet" href="/styles/shelf.css">
+  <script defer src="/_next/static/chunks/catalog.js"></script>
+</head>
+<body>
+  <header>
+    <a href="/">모루서가</a>
+    <nav aria-label="주 메뉴">
+      <a href="/books">책장</a>
+      <a href="/about">서가 소개</a>
+    </nav>
+  </header>
+  <main id="__next">
+    <h1>이달의 책</h1>
+    <section>
+      <h3>항구의 하루</h3>
+      <img src="https://covers.moru.example/harbor.webp" width="240" height="320">
+      <p style="color:#999999;background-color:#ffffff">한지우가 기록한 작은 포구의 사계절.</p>
+      <a href="/books#picks">책장에서 더 보기</a>
+    </section>
+    <form action="/books">
+      <input type="search" name="q" placeholder="제목, 지은이">
+      <button>검색</button>
+    </form>
+    <img src="https://media.moru.example/porch.jpg" alt="모루서가 입구">
+    <ul id="new-books"></ul>
+  </main>
+  <footer><a href="https://community.example/reading">독서 모임 소식</a></footer>
+  <script type="application/json" id="__NEXT_DATA__">{"page":"/","props":{"section":"books"}}</script>
+</body>
+</html>

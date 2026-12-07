@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="두루공방의 주간 프로그램과 방문 안내">
+  <title>두루공방 · 이번 주 프로그램</title>
+  <link rel="stylesheet" href="/assets/workshop.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <nav aria-label="주 메뉴">
+    <a href="/events">프로그램</a>
+    <a href="/visit">방문 안내</a>
+  </nav>
+  <main id="app" data-v-app>
+    <h1>두루공방</h1>
+    <h2>이번 주 프로그램</h2>
+    <picture>
+      <source type="image/avif" srcset="/images/studio.avif">
+      <img src="/images/studio.png" alt="활판 인쇄 작업대" width="192" height="128">
+    </picture>
+    <p style="color:#173a2e;background-color:#ffffff">토요일 활판 인쇄 작업실을 엽니다.</p>
+    <form action="/events">
+      <label for="search">프로그램 이름</label>
+      <input type="search" id="search" name="q">
+      <button>검색</button>
+    </form>
+    <a href="/events#schedule">전체 일정 보기</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "competitor-tech-stack-and-ux-xray"
+version = "1.0.0"
+description = "웹 관측 근거를 담은 오프라인 우선 기술·UX 벤치마킹 CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "httpx>=0.27,<0.29",
+  "tinycss2>=1.2,<2",
+  "tree-sitter>=0.25,<0.26",
+  "tree-sitter-javascript>=0.25,<0.26",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+xray = "xray.cli:main"
+
+[tool.setuptools]
+packages = ["xray", "xray.snapshots"]
+package-dir = {"xray.snapshots" = "tests/fixtures"}
+
+[tool.setuptools.package-data]
+"xray.snapshots" = ["*.json", "urls.txt", "moru/**/*", "duru/**/*", "moru/*", "duru/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

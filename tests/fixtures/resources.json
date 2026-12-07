@@ -1,0 +1,26 @@
+{
+  "https://moru.example/": [
+    "https://moru.example/styles/shelf.css",
+    "https://moru.example/_next/static/chunks/catalog.js",
+    "https://covers.moru.example/harbor.webp",
+    "https://media.moru.example/porch.jpg"
+  ],
+  "https://moru.example/books": [
+    "https://moru.example/styles/shelf.css",
+    "https://covers.moru.example/harbor.webp"
+  ],
+  "https://moru.example/about": [],
+  "https://moru.example/books/harbor": [
+    "https://covers.moru.example/harbor.webp"
+  ],
+  "https://moru.example/writers/han": [],
+  "https://duru.example/": [
+    "https://duru.example/assets/workshop.css",
+    "https://duru.example/assets/app.js",
+    "https://duru.example/images/studio.avif",
+    "https://duru.example/images/studio.png"
+  ],
+  "https://duru.example/events": [],
+  "https://duru.example/visit": [],
+  "https://duru.example/events/studio": []
+}
